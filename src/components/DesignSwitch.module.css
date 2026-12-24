@@ -19,8 +19,8 @@
   z-index: 0;
   display: flex;
   align-items: center;
-  padding-inline: 1rem;
-  font-size: 0.875rem;
+  padding-inline: min(1rem, 4vw);
+  font-size: min(0.875rem, 4vw);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;

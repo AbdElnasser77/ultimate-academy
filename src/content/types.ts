@@ -11,6 +11,9 @@ export interface Content {
   skip: string;
   nav: {
     label: string;
+    /** What the menu button on phones does, for screen readers. */
+    open: string;
+    close: string;
     items: { href: string; label: string }[];
     switchTo: { href: string; label: string; lang: Locale };
   };

@@ -13,6 +13,8 @@ export const ar: Content = {
   skip: "انتقل إلى المحتوى",
   nav: {
     label: "القائمة الرئيسية",
+    open: "فتح القائمة",
+    close: "إغلاق القائمة",
     items: [
       { href: "#about", label: "من نحن" },
       { href: "#offer", label: "ماذا نقدم" },

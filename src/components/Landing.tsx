@@ -4,6 +4,7 @@ import type { Content } from "@/content/types";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ContactForm } from "./ContactForm";
 import { DesignSwitch } from "./DesignSwitch";
+import { Header } from "./Header";
 import { HeroCarousel } from "./HeroCarousel";
 import styles from "./Landing.module.css";
 
@@ -26,27 +27,7 @@ export function Landing({ content }: { content: Content }) {
 
       <DesignSwitch current={2} locale={locale} />
 
-      <header className={`wrap ${styles.header}`}>
-        {/* "M7 Academy" in English, "أكاديمية ام سفن" in Arabic: the word and the mark swap places. */}
-        <p className={styles.brand}>
-          {locale === "ar" && <span>{content.brandWord}</span>}
-          <Image src="/brand/m7-monogram.svg" alt="M7" width={459} height={112} unoptimized loading="eager" />
-          {locale === "en" && <span>{content.brandWord}</span>}
-        </p>
-        <nav aria-label={nav.label}>
-          <ul>
-            {nav.items.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        {/* A plain link: each language has its own root layout, so the page loads fresh. */}
-        <a href={nav.switchTo.href} lang={nav.switchTo.lang} hrefLang={nav.switchTo.lang} className={styles.language}>
-          {nav.switchTo.label}
-        </a>
-      </header>
+      <Header nav={nav} brandWord={content.brandWord} locale={locale} />
 
       <main id="main" tabIndex={-1}>
         <HeroCarousel hero={hero}>

@@ -1,47 +1,37 @@
-/* Header: lies over the hero photo. On phones the links get a row of their own, so there is no menu to open. */
+/* Header: one row over the hero photo. Sizes also follow the width of the screen, so the row still fits when
+   the phone's text is set very large. */
 .header {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset-inline: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  column-gap: 2rem;
-  padding-block: 1.25rem;
+  column-gap: min(1rem, 4vw);
+  padding-block: 0.75rem;
   color: var(--white);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  font-size: 1.125rem;
+  gap: min(0.625rem, 2.5vw);
+  margin-inline-end: auto;
+  font-size: min(1.125rem, 5vw);
   font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .brand img {
   width: auto;
-  height: 1.375rem;
-}
-
-.header nav {
-  order: 1;
-  flex-basis: 100%;
-}
-
-.header ul {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+  height: min(1.375rem, 6vw);
 }
 
 .header a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: clamp(0.8125rem, 4vw, 0.9375rem);
+  font-size: min(1rem, 4.5vw);
   font-weight: 450;
   white-space: nowrap;
   text-decoration: none;
@@ -54,23 +44,112 @@
   background-size: 100% 2px;
 }
 
+.toggle {
+  position: relative;
+  order: 1;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle span {
+  position: absolute;
+  inset: calc(50% - 1px) 10px auto;
+  height: 2px;
+  background: currentColor;
+  transition: translate 0.25s, rotate 0.25s;
+}
+
+.toggle span:first-child {
+  translate: 0 -4px;
+}
+
+.toggle span:last-child {
+  translate: 0 4px;
+}
+
+.toggle[aria-expanded="true"] span:first-child {
+  translate: 0;
+  rotate: 45deg;
+}
+
+.toggle[aria-expanded="true"] span:last-child {
+  translate: 0;
+  rotate: -45deg;
+}
+
+@media (width < 48rem) {
+  .header[data-open="true"] {
+    background: var(--black);
+  }
+
+  /* Unrolls under the row, over the hero. */
+  .header nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0 var(--gutter) 1rem;
+    background: var(--black);
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.3s cubic-bezier(0.65, 0, 0.2, 1), visibility 0s 0.3s;
+  }
+
+  .header[data-open="true"] nav {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  .header nav a {
+    display: flex;
+    min-height: 3.25rem;
+    border-block-start: 1px solid rgb(255 255 255 / 0.2);
+    font-size: 1.125rem;
+    background: none;
+  }
+
+  /* Without the script the button can't work, so the links are simply there. */
+  @media (scripting: none) {
+    .toggle {
+      display: none;
+    }
+
+    .header {
+      position: static;
+      flex-wrap: wrap;
+      background: var(--black);
+    }
+
+    .header nav {
+      position: static;
+      order: 1;
+      width: 100%;
+      padding: 0;
+      visibility: visible;
+      clip-path: none;
+    }
+  }
+}
+
 @media (min-width: 48rem) {
   .header {
     column-gap: 3rem;
+    padding-block: 1.25rem;
   }
 
-  .header nav {
-    order: 0;
-    flex-basis: auto;
-    margin-inline-start: auto;
+  .toggle {
+    display: none;
   }
 
   .header ul {
+    display: flex;
     gap: clamp(1.5rem, 3vw, 2.75rem);
-  }
-
-  .header a {
-    font-size: 1rem;
   }
 }
 
@@ -91,7 +170,7 @@
 
 .heroPhotos {
   position: absolute;
-  inset: 2rem 0 auto;
+  inset: -0.5rem 0 auto;
   height: 27rem;
   mask-image: linear-gradient(transparent, #000 4rem 50%, transparent 92%);
 }
@@ -132,6 +211,7 @@
   position: relative;
   z-index: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -295,6 +375,8 @@
   .slide,
   .slide[data-current="false"],
   .header a,
+  .header nav,
+  .toggle span,
   .controls .pause svg,
   .faq summary::after {
     transition: none;
@@ -349,21 +431,10 @@
   }
 }
 
-/* A phone held sideways: one row for the menu, and the button next to the words, so it is in view straight away. */
+/* A phone held sideways: the button stands next to the words, so it is in view straight away. */
 @media (height < 30rem) and (min-width: 40rem) {
   .header {
-    column-gap: 1.5rem;
     padding-block: 0.5rem;
-  }
-
-  .header nav {
-    order: 0;
-    flex-basis: auto;
-    margin-inline-start: auto;
-  }
-
-  .header ul {
-    gap: 1.25rem;
   }
 
   .hero {
@@ -400,17 +471,6 @@
   }
 }
 
-/* The English menu needs the room on the smallest of them. */
-@media (height < 30rem) and (40rem <= width < 48rem) {
-  .header {
-    column-gap: 0.75rem;
-  }
-
-  .header ul {
-    gap: 0.75rem;
-  }
-}
-
 /* Shared by the two sections that open with a title and a line beside it. */
 .head {
   display: grid;
@@ -440,6 +500,13 @@
   .hour .head h2 {
     grid-column: 1 / 3;
   }
+}
+
+/* Very large text on a very small phone may break a long word instead of widening the page. */
+.about > div,
+.facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .about {
@@ -789,6 +856,10 @@
 }
 
 @media (forced-colors: active) {
+  .toggle span {
+    background: ButtonText;
+  }
+
   .line,
   .line::before,
   .track span,

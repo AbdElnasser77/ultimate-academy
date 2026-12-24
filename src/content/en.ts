@@ -13,6 +13,8 @@ export const en: Content = {
   skip: "Skip to content",
   nav: {
     label: "Main",
+    open: "Open menu",
+    close: "Close menu",
     items: [
       { href: "#about", label: "About us" },
       { href: "#offer", label: "What we offer" },
