@@ -10,6 +10,7 @@ export function pageMetadata({ locale, meta, brand }: Content): Metadata {
     metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
+    ...(site.searchable ? {} : { robots: { index: false, follow: false } }),
     alternates: {
       canonical: path,
       languages: { ar: "/", en: "/en", "x-default": "/" },
