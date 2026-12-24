@@ -37,11 +37,19 @@ export interface Content {
   /** Shown in several places. Switched on and off in src/config/site.ts. */
   ministry: { text: string; reference: string };
   hero: {
-    title: [string, string];
-    lead: string;
+    /** One entry per line on wide screens. */
+    title: string[];
+    /** What the academy is. Set in bold, because the picture only says football. */
+    what: string;
+    who: string;
+    player: string;
+    playerPlaceholder: string;
+    /** Printed on the shirt one after the other until someone types. The last one stays. */
+    names: string[];
     book: string;
+    /** Second line of the button once there is a name. */
+    bookFor: string;
     whatsapp: string;
-    imageAlt: string;
   };
   lesson: {
     title: string;
@@ -98,6 +106,8 @@ export interface Content {
     name: string;
     namePlaceholder: string;
     nameError: string;
+    player: string;
+    playerPlaceholder: string;
     age: string;
     ages: { value: string; label: string }[];
     level: string;
@@ -108,7 +118,7 @@ export interface Content {
     submit: string;
     opened: string;
     privacy: string;
-    message: { greeting: string; name: string; age: string; level: string; note: string };
+    message: { greeting: string; name: string; player: string; age: string; level: string; note: string };
     quick: string;
   };
   footer: {

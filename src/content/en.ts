@@ -29,11 +29,15 @@ export const en: Content = {
     reference: "Ministry reference",
   },
   hero: {
-    title: ["In good", "hands."],
-    lead: "M7 Academy is an esports academy for EA\u00a0FC. We coach kids, teens and adults, in a safe place parents can trust.",
+    title: ["Who", "wears", "the\u00a07?"],
+    what: "M7 Academy is an esports academy for EA\u00a0FC.",
+    who: "We coach kids, teens and adults, in a safe place parents can trust.",
+    player: "Player's name",
+    playerPlaceholder: "Type a first name",
+    names: ["Khalid", "Maryam", "Noor"],
     book: "Book a trial session",
+    bookFor: "for {name}",
     whatsapp: "Ask us on WhatsApp",
-    imageAlt: "An open hand holding up a red game controller.",
   },
   lesson: {
     title: "Learn one move before you book.",
@@ -223,6 +227,8 @@ export const en: Content = {
     name: "Your name",
     namePlaceholder: "Parent or adult player",
     nameError: "Enter your name so we know who we're talking to.",
+    player: "Player's first name",
+    playerPlaceholder: "The name on the shirt",
     age: "Player's age",
     ages: [
       { value: "6-9", label: "6 to 9" },
@@ -248,6 +254,7 @@ export const en: Content = {
     message: {
       greeting: "Hello M7 Academy, I'd like to book a trial session.",
       name: "Name",
+      player: "Player",
       age: "Player's age",
       level: "Level",
       note: "Notes",

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { BookingLevel, Content, LevelId } from "@/content/types";
-import { LEVEL_EVENT } from "@/lib/booking-events";
+import { LEVEL_EVENT, PLAYER_EVENT } from "@/lib/booking-events";
 import { MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
@@ -14,6 +14,7 @@ import styles from "./Booking.module.css";
 
 export function Booking({ content }: { content: Content["booking"] }) {
   const [level, setLevel] = useState<BookingLevel>("unsure");
+  const [player, setPlayer] = useState("");
   const [nameMissing, setNameMissing] = useState(false);
   const [opened, setOpened] = useState(false);
   const nameField = useRef<HTMLInputElement>(null);
@@ -21,8 +22,13 @@ export function Booking({ content }: { content: Content["booking"] }) {
 
   useEffect(() => {
     const choose = (event: Event) => setLevel((event as CustomEvent<LevelId>).detail);
+    const meet = (event: Event) => setPlayer((event as CustomEvent<string>).detail);
     window.addEventListener(LEVEL_EVENT, choose);
-    return () => window.removeEventListener(LEVEL_EVENT, choose);
+    window.addEventListener(PLAYER_EVENT, meet);
+    return () => {
+      window.removeEventListener(LEVEL_EVENT, choose);
+      window.removeEventListener(PLAYER_EVENT, meet);
+    };
   }, []);
 
   // The hand reaches in as the section arrives.
@@ -55,6 +61,7 @@ export function Booking({ content }: { content: Content["booking"] }) {
       message.greeting,
       "",
       `${message.name}: ${text("name")}`,
+      ...(text("player") ? [`${message.player}: ${text("player")}`] : []),
       ...(age ? [`${message.age}: ${age.label}`] : []),
       `${message.level}: ${levels.find((l) => l.id === text("level"))?.label}`,
       ...(note ? [`${message.note}: ${note}`] : []),
@@ -109,6 +116,20 @@ export function Booking({ content }: { content: Content["booking"] }) {
                 </m.p>
               )}
             </AnimatePresence>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="book-player">
+              {content.player} <span className={styles.optional}>({content.optional})</span>
+            </label>
+            <input
+              id="book-player"
+              name="player"
+              autoComplete="off"
+              placeholder={content.playerPlaceholder}
+              value={player}
+              onChange={(event) => setPlayer(event.target.value)}
+            />
           </div>
 
           <fieldset className={styles.field}>

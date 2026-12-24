@@ -20,7 +20,12 @@ export function Landing({ content }: { content: Content }) {
       </a>
       <Header nav={content.nav} brand={content.brand} brandWord={content.brandWord} />
       <main id="main" tabIndex={-1}>
-        <Hero content={content.hero} ministry={content.ministry.text} question={content.booking.quick} />
+        <Hero
+          content={content.hero}
+          ministry={content.ministry.text}
+          question={content.booking.quick}
+          rtl={content.dir === "rtl"}
+        />
         <Lesson content={content.lesson} />
         <Lineup content={content.lineup} />
         <Levels content={content.levels} />

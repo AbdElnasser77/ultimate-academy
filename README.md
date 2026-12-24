@@ -29,20 +29,21 @@ Settings are in [`src/config/site.ts`](src/config/site.ts).
 | Page sections | `src/components` |
 | The playable lesson | `src/components/Lesson.tsx`; the moves are in `drills.ts` |
 | Colours, type, buttons | `src/app/globals.css` |
+| The shirt at the top of the page | `src/components/Hero.tsx`; it moves in `src/components/shirt`, its pictures are in `public/hero` |
 | Photos | `public/photos` |
 | Link preview images | `public/share` |
 | Logo | `public/brand/m7-academy-crest.svg` (also `.png`), `m7-monogram.svg` for dark backgrounds, `m7-monogram-ink.svg` for light |
 | Computer-made art from the first version | `archive/first-version-art`, not shown on the site |
 
-Animation is switched off for visitors who ask their device for less motion, and the page works without JavaScript.
+Animation is switched off for visitors who ask their device for less motion, and the page works without JavaScript. The shirt hangs still for them, and on slow devices.
 
 ## Photo credits
 
-From Unsplash, under the [Unsplash License](https://unsplash.com/license): free for commercial use, credit not required. Some are cropped, recoloured or cut out, and brand marks were blurred. The people in them are not from the academy.
+The shirt, the wall and the controller beside it are computer-made for M7 Academy. The photos are from Unsplash, under the [Unsplash License](https://unsplash.com/license): free for commercial use, credit not required. Some are cropped, recoloured or cut out, and brand marks were blurred. The people in them are not from the academy.
 
 | File | Photographer | Original |
 | --- | --- | --- |
-| `hand-hero.webp` | Nadine E | https://unsplash.com/photos/YsPnamiHdmI |
+| `hand-hero.webp` (no longer on the site) | Nadine E | https://unsplash.com/photos/YsPnamiHdmI |
 | `lesson-wide.webp`, `lesson-tall.webp` | Daniele Franchi | https://unsplash.com/photos/IuF6G4b4XSI |
 | `start.webp` | Kyle Mesdag | https://unsplash.com/photos/CCsEP0rg5T0 |
 | `squad.webp` | JESHOOTS.COM | https://unsplash.com/photos/eCktzGjC-iU |

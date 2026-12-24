@@ -1,9 +1,16 @@
+/* Lies over the hero, clear at the very top of the page and solid as soon as anything passes under it. */
 .header {
   position: sticky;
   z-index: 50;
   inset-block-start: 0;
-  background: var(--paper);
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  margin-block-end: calc(-1 * var(--header));
+  color: var(--white);
+  background: var(--ink);
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s;
+}
+
+.header[data-top="true"] {
+  background: transparent;
 }
 
 .header[data-away="true"]:not(:focus-within) {
@@ -149,14 +156,6 @@
     transition-delay: 0s;
   }
 
-  .header[data-open="true"] :is(.brand, .lang, .toggle) {
-    color: var(--white);
-  }
-
-  .header[data-open="true"] .brand img {
-    filter: brightness(0) invert(1);
-  }
-
   .nav ul {
     flex-direction: column;
   }
@@ -200,14 +199,24 @@
     text-underline-offset: 0.45em;
   }
 
-  .book {
+  .actions .book {
     min-height: 2.875rem;
     padding-block: 0.5em;
   }
+
+  .actions .book:hover {
+    color: var(--white);
+    background: var(--red);
+  }
 }
 
-/* Without scripts the menu button can't work, so show the links in the bar. */
+/* Without scripts the menu button can't work, so show the links in the bar.
+   The bar can't tell when it leaves the top either, so it stays solid. */
 @media (scripting: none) {
+  .header[data-top="true"] {
+    background: var(--ink);
+  }
+
   .toggle {
     display: none;
   }
@@ -215,6 +224,7 @@
   @media (width < 62rem) {
     .header {
       position: static;
+      margin-block-end: 0;
     }
 
     .bar {
@@ -268,8 +278,8 @@
   }
 }
 
-/* Windows high contrast on a black background: the dark logo turns light. */
-@media (forced-colors: active) and (prefers-color-scheme: dark) {
+/* Windows high contrast on a white background: the light logo turns dark. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
   .brand img {
     filter: invert(1) hue-rotate(180deg);
   }

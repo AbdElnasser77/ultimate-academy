@@ -9,6 +9,7 @@ import styles from "./Header.module.css";
 export function Header({ nav, brand, brandWord }: { nav: Content["nav"]; brand: string; brandWord: string }) {
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const toggle = useRef<HTMLButtonElement>(null);
   const { scrollY } = useScroll();
 
@@ -16,6 +17,7 @@ export function Header({ nav, brand, brandWord }: { nav: Content["nav"]; brand: 
   useMotionValueEvent(scrollY, "change", (y) => {
     const before = scrollY.getPrevious() ?? 0;
     if (Math.abs(y - before) > 4 || y < 80) setAway(y > before && y > 400);
+    setAtTop(y < 24);
   });
 
   useEffect(() => {
@@ -42,13 +44,14 @@ export function Header({ nav, brand, brandWord }: { nav: Content["nav"]; brand: 
       className={styles.header}
       data-open={open}
       data-away={away && !open}
+      data-top={atTop && !open}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
       <div className={`wrap ${styles.bar}`}>
         <a href="#top" className={styles.brand} aria-label={brand} onClick={() => setOpen(false)}>
-          <Image src="/brand/m7-monogram-ink.svg" alt="" width={459} height={112} loading="eager" unoptimized />
+          <Image src="/brand/m7-monogram.svg" alt="" width={459} height={112} loading="eager" unoptimized />
           <span className="display">{brandWord}</span>
         </a>
 
@@ -88,7 +91,7 @@ export function Header({ nav, brand, brandWord }: { nav: Content["nav"]; brand: 
           <a href={nav.switchTo.href} hrefLang={nav.switchTo.lang} lang={nav.switchTo.lang} className={styles.lang}>
             {nav.switchTo.label}
           </a>
-          <a href="#book" className={`button ${styles.book}`}>
+          <a href="#book" className={`button onRed ${styles.book}`}>
             {nav.book}
           </a>
         </div>

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { Content } from "@/content/types";
 import { site } from "@/config/site";
 
-export const viewport: Viewport = { themeColor: "#e4e4e8", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0c0b0d", colorScheme: "light" };
 
 export function pageMetadata({ locale, meta, brand }: Content): Metadata {
   const path = locale === "ar" ? "/" : "/en";
