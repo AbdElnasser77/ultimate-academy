@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: max(calc(100svh - var(--header)), 38rem);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(0.75rem, 2vh, 2rem) 0;
+}
+
+.title {
+  font-size: min((100vw - 2 * var(--gutter)) * 0.227, 24svh);
+  margin-inline-start: -0.05em;
+}
+
+[dir="rtl"] .title {
+  font-size: min((100vw - 2 * var(--gutter)) * 0.278, 22svh);
+  margin-inline-start: 0;
+}
+
+.line {
+  display: block;
+}
+
+.line > span {
+  display: inline-block;
+  animation: settle 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  margin-block-start: clamp(1rem, 3vh, 2rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.ministry {
+  max-width: 34ch;
+  margin-block-start: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+[dir="rtl"] .ministry {
+  line-height: 1.7;
+}
+
+/* The forearm runs past the bottom edge, so there is arm left to show when the hand rises. */
+.hand {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  justify-self: center;
+  width: min(112vw, 56svh);
+  margin-block: 0.5rem calc(min(112vw, 56svh) * -0.17);
+  transform-origin: 50% 100%;
+}
+
+.hand img {
+  width: 100%;
+  height: auto;
+  animation: lift 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes settle {
+  from {
+    translate: 0 35%;
+    opacity: 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    translate: 0 38%;
+  }
+}
+
+/* Side by side as soon as the screen is wider than it is tall. */
+@media (width >= 48rem) and (min-aspect-ratio: 1 / 1) {
+  .hero {
+    min-height: max(calc(100svh - var(--header)), 36rem);
+  }
+
+  .layout {
+    padding-block-end: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .title {
+    font-size: min(17.2vw, 31svh, 23rem);
+  }
+
+  [dir="rtl"] .title {
+    font-size: min(16.5vw, 21svh, 19rem);
+    padding-block-start: 0.1em;
+  }
+
+  .copy {
+    max-width: 31rem;
+    margin-block-start: auto;
+    padding-block-start: 1.25rem;
+  }
+
+  .hand {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: -0.5vw;
+    width: min(46vw, 74svh);
+    margin-block: 0 calc(min(46vw, 74svh) * -0.17);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line > span,
+  .hand img {
+    animation: none;
+  }
+}

@@ -1,0 +1,276 @@
+.header {
+  position: sticky;
+  z-index: 50;
+  inset-block-start: 0;
+  background: var(--paper);
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.header[data-away="true"]:not(:focus-within) {
+  translate: 0 -100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--header);
+}
+
+.brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  margin-inline-end: auto;
+  font-size: 1.1875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: auto;
+  height: 1.375rem;
+}
+
+/* The Arabic name reads "Academy M7". */
+[dir="rtl"] .brand img {
+  order: 1;
+}
+
+.nav ul {
+  display: flex;
+}
+
+.nav a:not(:global(.button)) {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+}
+
+.actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 700;
+  font-family: var(--font), "Segoe UI", system-ui, sans-serif;
+  text-underline-offset: 0.35em;
+}
+
+.lang:hover {
+  text-decoration-thickness: 3px;
+}
+
+.toggle {
+  position: relative;
+  z-index: 2;
+  order: 3;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  margin-inline-end: -0.6rem;
+}
+
+.toggle span {
+  position: absolute;
+  inset-inline: 0.6rem;
+  inset-block-start: calc(50% - 1.5px);
+  height: 3px;
+  background: currentColor;
+  transition: translate 0.25s, rotate 0.25s;
+}
+
+.toggle span:first-child {
+  translate: 0 -5px;
+}
+
+.toggle span:last-child {
+  translate: 0 5px;
+}
+
+.header[data-open="true"] .toggle span:first-child {
+  translate: 0;
+  rotate: 45deg;
+}
+
+.header[data-open="true"] .toggle span:last-child {
+  translate: 0;
+  rotate: -45deg;
+}
+
+@media (width < 22.5rem) {
+  .bar {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .brand img {
+    height: 1.125rem;
+  }
+}
+
+@media (width < 62rem) {
+  .book {
+    display: none;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    padding: calc(var(--header) + 1.5rem) var(--gutter) 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--white);
+    background: var(--red);
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.45s;
+  }
+
+  .header[data-open="true"] .nav {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  .header[data-open="true"] :is(.brand, .lang, .toggle) {
+    color: var(--white);
+  }
+
+  .header[data-open="true"] .brand img {
+    filter: brightness(0) invert(1);
+  }
+
+  .nav ul {
+    flex-direction: column;
+  }
+
+  .nav a:not(:global(.button)) {
+    min-height: 4rem;
+    font-size: clamp(2rem, 10.5vw, 3.5rem);
+    font-weight: 900;
+    font-stretch: var(--wide);
+    letter-spacing: var(--tight);
+    line-height: var(--lead-h2);
+  }
+
+  .menuBook {
+    margin-block-start: 1.75rem;
+  }
+
+  .menuBook :global(.button) {
+    width: 100%;
+  }
+}
+
+@media (width >= 62rem) {
+  .toggle,
+  .menuBook {
+    display: none;
+  }
+
+  .nav ul {
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+    margin-inline-end: clamp(0.5rem, 2vw, 2rem);
+  }
+
+  .nav a {
+    font-weight: 600;
+  }
+
+  .nav a:not(:global(.button)):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.45em;
+  }
+
+  .book {
+    min-height: 2.875rem;
+    padding-block: 0.5em;
+  }
+}
+
+/* Without scripts the menu button can't work, so show the links in the bar. */
+@media (scripting: none) {
+  .toggle {
+    display: none;
+  }
+
+  @media (width < 62rem) {
+    .header {
+      position: static;
+    }
+
+    .bar {
+      flex-wrap: wrap;
+    }
+
+    .nav {
+      position: static;
+      order: 4;
+      width: 100%;
+      height: auto;
+      padding: 0;
+      color: inherit;
+      background: none;
+      visibility: visible;
+      clip-path: none;
+    }
+
+    .nav ul {
+      flex-flow: row wrap;
+      gap: 0 1.25rem;
+    }
+
+    .nav a:not(:global(.button)) {
+      min-height: 3rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .menuBook {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .nav,
+  .toggle span {
+    transition-duration: 0s !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .header {
+    border-block-end: 1px solid;
+  }
+
+  .toggle span {
+    background: ButtonText;
+  }
+}
+
+/* Windows high contrast on a black background: the dark logo turns light. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .brand img {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
