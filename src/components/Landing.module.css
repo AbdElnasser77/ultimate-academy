@@ -1,0 +1,816 @@
+/* Header: lies over the hero photo. On phones the links get a row of their own, so there is no menu to open. */
+.header {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 2rem;
+  padding-block: 1.25rem;
+  color: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.brand img {
+  width: auto;
+  height: 1.375rem;
+}
+
+.header nav {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.header ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: clamp(0.8125rem, 4vw, 0.9375rem);
+  font-weight: 450;
+  white-space: nowrap;
+  text-decoration: none;
+  background: linear-gradient(currentColor 0 0) var(--end) calc(50% + 0.95em) / 0% 2px no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.header a:hover {
+  background-position: var(--start) calc(50% + 0.95em);
+  background-size: 100% 2px;
+}
+
+@media (min-width: 48rem) {
+  .header {
+    column-gap: 3rem;
+  }
+
+  .header nav {
+    order: 0;
+    flex-basis: auto;
+    margin-inline-start: auto;
+  }
+
+  .header ul {
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  .header a {
+    font-size: 1rem;
+  }
+}
+
+/* Hero: the photos fade to black at the bottom, and the words stand on the black. The slides lie on top of
+   each other, so the hero is as tall as its longest slide and nothing moves when they change. */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: max(100svh - var(--bar, 0px), 32rem);
+  padding-block: clamp(9rem, 34svh, 15rem) clamp(1rem, 2vw, 1.5rem);
+  color: var(--white);
+  background: var(--black);
+  overflow: clip;
+  /* Leaves sideways swipes to HeroCarousel.tsx. */
+  touch-action: pan-y pinch-zoom;
+}
+
+.heroPhotos {
+  position: absolute;
+  inset: 2rem 0 auto;
+  height: 27rem;
+  mask-image: linear-gradient(transparent, #000 4rem 50%, transparent 92%);
+}
+
+/* Shade behind the header links. */
+.heroPhotos::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(rgb(11 10 11 / 0.75), transparent);
+}
+
+.heroPhotos img {
+  object-fit: cover;
+  object-position: 50% 40%;
+  transition: opacity 0.9s;
+}
+
+.heroPhotos img[data-current="false"] {
+  opacity: 0;
+}
+
+@media (min-width: 48rem) {
+  .heroPhotos {
+    inset-block-start: 0;
+    height: 80%;
+    mask-image: linear-gradient(#000 45%, transparent 96%);
+  }
+
+  /* The bright screens in the first two stay below the menu. The controller in the last one can stay in the middle. */
+  .heroPhotos img:not(:last-child) {
+    object-position: 50% 15%;
+  }
+}
+
+.heroText {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Moves with the words, so they stay readable however much of the photo is behind them. */
+.heroText::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5rem calc(50% - 50vw) 0;
+  background: linear-gradient(transparent, rgb(11 10 11 / 0.7) 6rem);
+}
+
+.slide {
+  grid-area: 1 / 1 / auto / -1;
+  display: grid;
+  align-content: end;
+  gap: 1.5rem;
+  transition: opacity 0.45s 0.3s;
+}
+
+/* The old words leave before the new ones arrive, so they are never seen on top of each other. */
+.slide[data-current="false"] {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s;
+}
+
+.slide :is(h1, h2) {
+  /* Also follows the height of the screen, so the button is in view on a short laptop. */
+  font-size: clamp(2.5rem, min(1.2rem + 7vw, 15svh), 7.25rem);
+  line-height: 1.02;
+}
+
+:root[lang="ar"] .slide :is(h1, h2) {
+  padding-block-end: 0.15em;
+  line-height: 1.25;
+}
+
+/* Above the slides, which cover this place while they fade in. */
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+/* The button and the link share one line on phones. */
+@media (width < 30rem) {
+  .actions {
+    column-gap: 0.875rem;
+    font-size: 0.9375rem;
+  }
+
+  .actions :global(.button) {
+    padding-inline: 1rem;
+    font-size: inherit;
+  }
+}
+
+/* On phones the slide lines stand above the ministry's name, on larger screens at the other end of its row. */
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.375rem;
+}
+
+/* Thin lines, but a full 44 pixels for a finger. */
+.controls button {
+  display: grid;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.line {
+  height: 3px;
+  background: rgb(255 255 255 / 0.4);
+  transition: background-color 0.2s;
+}
+
+.controls button:hover .line {
+  background: rgb(255 255 255 / 0.75);
+}
+
+.line::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--white);
+  transform-origin: left;
+  scale: 0 1;
+}
+
+:root[dir="rtl"] .line::before {
+  transform-origin: right;
+}
+
+[aria-current="true"] .line::before {
+  scale: 1;
+}
+
+.controls .pause {
+  justify-items: center;
+}
+
+.controls .pause svg {
+  transition: scale 0.2s;
+}
+
+.controls .pause:hover svg {
+  scale: 1.35;
+}
+
+.controls .pause:active svg {
+  scale: 0.8;
+}
+
+/* How long each slide stays: long enough to read the Arabic words. When the line is full, HeroCarousel.tsx shows the next one. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-playing="true"] [aria-current="true"] .line::before {
+    animation: fill 12s linear;
+  }
+
+  .hero[data-playing="true"]:has(:focus-visible:not(.pause)) .line::before {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hero[data-playing="true"]:has(.slide:hover, .controls button:not(.pause):hover) .line::before {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fill {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Nothing moves by itself, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .controls .pause {
+    display: none;
+  }
+
+  .heroPhotos img,
+  .slide,
+  .slide[data-current="false"],
+  .header a,
+  .controls .pause svg,
+  .faq summary::after {
+    transition: none;
+  }
+}
+
+/* Without the script the buttons would do nothing: the first slide simply stays. */
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+.ministry {
+  display: flex;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* As tall as the letters, in the middle of the first line. The thin line keeps its black stripe visible. */
+.ministry svg {
+  flex: none;
+  width: 1.75rem;
+  height: 0.875rem;
+  margin-block-start: calc((1lh - 0.875rem) / 2);
+  outline: 1px solid rgb(255 255 255 / 0.35);
+}
+
+@media (min-width: 48rem) {
+  .foot {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .heroText {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 3rem;
+  }
+
+  .actions {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+
+  .foot {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A phone held sideways: one row for the menu, and the button next to the words, so it is in view straight away. */
+@media (height < 30rem) and (min-width: 40rem) {
+  .header {
+    column-gap: 1.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .header nav {
+    order: 0;
+    flex-basis: auto;
+    margin-inline-start: auto;
+  }
+
+  .header ul {
+    gap: 1.25rem;
+  }
+
+  .hero {
+    min-height: calc(100svh - var(--bar, 0px));
+    padding-block: 4.5rem 0.5rem;
+  }
+
+  .heroPhotos {
+    inset-block-start: 0;
+    height: 100%;
+  }
+
+  .heroText {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 2rem;
+  }
+
+  .slide {
+    grid-column: 1;
+    gap: 0.5rem;
+  }
+
+  .actions {
+    grid-area: 1 / 2;
+    flex-direction: column;
+    align-self: center;
+  }
+
+  .foot {
+    flex-direction: row-reverse;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* The English menu needs the room on the smallest of them. */
+@media (height < 30rem) and (40rem <= width < 48rem) {
+  .header {
+    column-gap: 0.75rem;
+  }
+
+  .header ul {
+    gap: 0.75rem;
+  }
+}
+
+/* Shared by the two sections that open with a title and a line beside it. */
+.head {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .head {
+    align-items: end;
+    gap: 3rem;
+  }
+
+  /* The lead starts on the same line as the text or chart below it. */
+  .offer .head {
+    grid-template-columns: 5fr 4fr 4fr;
+  }
+
+  .offer .head p {
+    grid-column: 2 / -1;
+  }
+
+  .hour .head {
+    grid-template-columns: 10.5rem minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 2rem;
+  }
+
+  .hour .head h2 {
+    grid-column: 1 / 3;
+  }
+}
+
+.about {
+  display: grid;
+  gap: 3rem;
+  padding-block: var(--section);
+}
+
+.about > div > p {
+  max-width: 38rem;
+  margin-block-start: 1.25rem;
+}
+
+.about .statement {
+  margin-block: 1.75rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem);
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+:root[lang="ar"] .about .statement {
+  line-height: 1.7;
+}
+
+.about > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.facts {
+  margin-block-start: 2.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 3fr;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .about {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .about > img {
+    aspect-ratio: auto;
+  }
+}
+
+.offer {
+  padding-block-end: var(--section);
+  /* Its space above belongs to the section before it, so links to it need some of their own. */
+  scroll-margin-block-start: clamp(2rem, 5vw, 4rem);
+}
+
+.offer ul {
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  border-block-end: 1px solid var(--black);
+}
+
+.offer li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.75rem;
+  border-block-start: 1px solid var(--black);
+}
+
+.offer h3 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.offer li p:first-of-type {
+  font-weight: 500;
+}
+
+.offer li p:last-of-type {
+  color: var(--soft);
+}
+
+@media (min-width: 60rem) {
+  .offer li {
+    grid-template-columns: 5fr 4fr 4fr;
+    align-items: baseline;
+    gap: 3rem;
+  }
+}
+
+/* The hour: each bar sits where its minutes fall, from 0 at the start edge to 60 at the end. */
+.hour {
+  padding-block: var(--section);
+  color: var(--white);
+  background: var(--black);
+}
+
+.hour ol {
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hour li {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 1.25rem;
+}
+
+.minutes {
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 0.625rem;
+  margin-block-start: 0.875rem;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.track span {
+  position: absolute;
+  inset-block: 0;
+  background: var(--red);
+}
+
+.track [data-rest] {
+  background: var(--white);
+}
+
+@media (min-width: 60rem) {
+  .hour li {
+    grid-template-columns: 10.5rem minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    column-gap: 2rem;
+    padding-block: 0;
+    border-block-start: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .hour li:last-child {
+    border-block-end: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .hour h3 {
+    grid-column: 2;
+    align-self: end;
+    padding-block-start: 1.125rem;
+  }
+
+  .hour li > p:not(.minutes) {
+    grid-column: 2;
+    align-self: start;
+    padding-block-end: 1.125rem;
+  }
+
+  .minutes {
+    grid-row: 1 / span 2;
+  }
+
+  /* The bars fill their rows, so they step down like stairs. */
+  .track {
+    grid-area: 1 / 3 / span 2;
+    align-self: stretch;
+    height: auto;
+    margin: 0;
+    background: none;
+  }
+}
+
+.faq {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: var(--section);
+}
+
+.faq > div > p {
+  margin-block-start: 1rem;
+}
+
+.faq details {
+  border-block-start: 1px solid var(--line);
+}
+
+.faq details:last-child {
+  border-block-end: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: background-size 0.25s;
+}
+
+.faq [open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0%;
+}
+
+.faq summary:hover {
+  color: var(--red);
+}
+
+.faq details p {
+  max-width: 42rem;
+  padding-block-end: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .faq {
+    grid-template-columns: 5fr 8fr;
+    gap: 3rem;
+  }
+}
+
+.contact {
+  padding-block: var(--section);
+  color: var(--white);
+  background: var(--red);
+}
+
+.contact > div {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.contact h2 + p {
+  margin-block-start: 1.25rem;
+}
+
+.contact dl {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 2rem;
+}
+
+.contact dt {
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.form small {
+  font-size: 0.9375rem;
+  font-weight: 350;
+}
+
+.form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-weight: 400;
+  color: var(--black);
+  background: var(--white);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+/* Browsers put the arrow against the border, so a thick white border moves it inwards. */
+.form select {
+  padding-inline-end: 0;
+  border-inline-end: 0.75rem solid var(--white);
+}
+
+.form ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.form :global(.button) {
+  --face: var(--black);
+}
+
+.note {
+  font-size: 0.9375rem;
+}
+
+/* The status line stays in the page while empty, so screen readers notice when it fills. */
+.note:empty + .note {
+  margin-block-start: -1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .contact > div {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+.footer {
+  padding-block: 2.5rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.75);
+  background: var(--black);
+}
+
+.footer > div {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.footer p:last-child {
+  max-width: 60rem;
+}
+
+@media (forced-colors: active) {
+  .line,
+  .line::before,
+  .track span,
+  .faq summary::after {
+    forced-color-adjust: none;
+  }
+
+  .line::before,
+  .track span {
+    background: CanvasText;
+  }
+
+  .line,
+  .track [data-rest] {
+    background: GrayText;
+  }
+
+  .faq summary::after {
+    color: CanvasText;
+  }
+
+  .form select {
+    border-inline-end-width: 1px;
+  }
+}

@@ -1,0 +1,238 @@
+/* The lights fall off towards the floor in the photo, and the section follows it. */
+.section {
+  position: relative;
+  color: var(--white);
+  background: linear-gradient(#b81d28, #9f151d 55%, #87111a);
+  overflow: clip;
+}
+
+/* The title comes first, then the hand holds the controller up under it. */
+.photo {
+  --below-title: calc(3.5rem + 25vw);
+  position: absolute;
+  inset-block-start: var(--below-title);
+  inset-inline: 0;
+  height: 100vw;
+  max-height: 40rem;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.layout {
+  position: relative;
+  padding-block: 3.5rem var(--section);
+}
+
+.layout h2 {
+  font-size: min(15.5vw, 11rem);
+  line-height: var(--lead-h1);
+}
+
+:root[lang="ar"] .layout h2 {
+  font-size: min(17vw, 11rem);
+}
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: min(74vw, 32rem);
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+  color: var(--ink);
+  background: var(--white);
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.0625rem;
+}
+
+.field {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+.field legend {
+  display: block;
+  padding: 0;
+  margin-block-end: 0.5rem;
+  font-weight: 800;
+}
+
+:root[lang="ar"] :is(.field > label, .field legend) {
+  font-weight: 700;
+}
+
+.optional {
+  font-weight: 450;
+  color: var(--soft);
+}
+
+.field input:not([type="radio"]),
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.85rem 1rem;
+  background: var(--paper);
+  border: 3px solid transparent;
+  border-block-end-color: var(--ink);
+  border-radius: 0;
+  resize: vertical;
+}
+
+.field ::placeholder {
+  color: #5d5b63;
+  opacity: 1;
+}
+
+.field :is(input:not([type="radio"]), textarea):focus-visible {
+  outline: 0;
+  border-color: var(--ink);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.error {
+  overflow: hidden;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choices label {
+  position: relative;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: grid;
+  place-content: center;
+  min-height: 3rem;
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  background: var(--paper);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.choices input:hover + span {
+  background: #d2d2d8;
+}
+
+.choices input:checked + span {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.choices input:focus-visible + span {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.submit {
+  width: 100%;
+  min-height: 4rem;
+  font-size: clamp(1rem, 0.85rem + 0.7vw, 1.1875rem);
+  background: var(--red);
+}
+
+.submit:hover {
+  background: var(--ink);
+}
+
+.opened {
+  font-weight: 700;
+}
+
+.opened:empty {
+  display: none;
+}
+
+.privacy {
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+@media (scripting: none) {
+  .submit:is(button) {
+    display: none;
+  }
+}
+
+@media (width >= 62rem) {
+  .photo {
+    --fade: to right;
+    inset-block: 9vw 0;
+    inset-inline: 0 auto;
+    width: 56%;
+    height: auto;
+    max-height: none;
+    mask-image: linear-gradient(var(--fade), #000 78%, transparent), linear-gradient(transparent, #000 16%);
+    mask-composite: intersect;
+  }
+
+  [dir="rtl"] .photo {
+    --fade: to left;
+    inset-block-start: 18vw;
+  }
+
+  .photo img {
+    object-position: 40% 0;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+    padding-block: clamp(4rem, 7vw, 7rem);
+  }
+
+  .layout h2 {
+    font-size: min(8.6vw, 10rem);
+  }
+
+  :root[lang="ar"] .layout h2 {
+    font-size: min(9vw, 10rem);
+  }
+
+  .form {
+    margin-block-start: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .form,
+  .choices span {
+    border: 2px solid;
+  }
+
+  .choices input:checked + span {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

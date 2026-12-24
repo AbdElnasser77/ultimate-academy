@@ -1,0 +1,201 @@
+.section {
+  padding-block-end: var(--section);
+  background: var(--paper);
+}
+
+.head {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+
+.strips {
+  display: grid;
+  gap: 3rem;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--ink);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo img[data-level="compete"] {
+  object-position: 50% 30%;
+}
+
+.photo img[data-level="oneToOne"] {
+  object-position: 42% 62%;
+}
+
+.strip h3 {
+  padding: 1rem var(--gutter) 0;
+  font-size: 2rem;
+  line-height: var(--lead-h2);
+}
+
+.opener {
+  display: none;
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 34rem;
+  padding: 0.75rem var(--gutter) 0;
+}
+
+@media (width >= 40rem) and (width < 62rem) {
+  .strips {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 1rem;
+  }
+}
+
+@media (width >= 62rem) {
+  .head {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .strips {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .strip {
+    position: relative;
+    flex: var(--grow, 1) 1 0;
+    min-width: 0;
+  }
+
+  .strip:first-child {
+    --grow: 3.4;
+  }
+
+  .photo {
+    height: clamp(24rem, 62svh, 44rem);
+    aspect-ratio: auto;
+  }
+
+  /* The picture keeps its size and the strip uncovers it, so nothing stretches. */
+  .photo img {
+    position: absolute;
+    left: 50%;
+    width: max(100%, 54vw);
+    max-width: none;
+    translate: -50%;
+    transition: filter 0.4s;
+  }
+
+  .strip:not([data-open="true"]) img {
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  .photo img[data-level="compete"] {
+    object-position: 50% 34%;
+  }
+
+  .strip h3 {
+    padding: 1.1rem 0 0;
+    font-size: clamp(1.25rem, 1.75vw, 2rem);
+    white-space: nowrap;
+  }
+
+  .strip:first-child :is(h3, .body) {
+    margin-inline-start: var(--gutter);
+  }
+
+  .plain {
+    display: none;
+  }
+
+  .opener {
+    display: block;
+    font-weight: inherit;
+    font-stretch: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+
+  .opener::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+
+  .strip[data-open="true"] .opener::before {
+    display: none;
+  }
+
+  .opener:focus-visible {
+    outline: none;
+  }
+
+  .strip:has(.opener:focus-visible) .photo {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .body {
+    width: min(40vw, 32rem);
+    padding: 0.75rem 0 0;
+    transition: opacity 0.3s 0.12s;
+  }
+
+  .strip {
+    overflow-x: clip;
+    overflow-clip-margin: 0.5rem;
+  }
+
+  .strip:not([data-open="true"]) .body {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
+  }
+}
+
+@media (width >= 108rem) {
+  .strips {
+    max-width: 108rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .strip:first-child :is(h3, .body) {
+    margin-inline-start: 0;
+  }
+}
+
+@media (scripting: none) and (width >= 62rem) {
+  .strip {
+    flex: 1;
+  }
+
+  .strip:not([data-open="true"]) .body {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .body {
+    width: auto;
+  }
+
+  .opener {
+    pointer-events: none;
+  }
+
+  .opener::before {
+    display: none;
+  }
+}

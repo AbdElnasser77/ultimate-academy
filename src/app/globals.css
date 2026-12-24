@@ -1,35 +1,31 @@
 :root {
   color-scheme: light;
 
-  --paper: #e4e4e8;
+  --black: #0b0a0b;
   --white: #fff;
-  --ink: #0c0b0d;
-  --soft: #45434a;
-  /* The red of the controller photos, so the photos run into the page. */
-  --red: #c41e2c;
-  --red-dark: #a81623;
-  --asphalt: #302d2a;
-  --turf: #0e7a3c;
+  --red: #d90f1c;
+  --red-dark: #b00914;
+  --soft: #57535a;
+  --line: #dcdadd;
 
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  /* Where the text column starts, for sections whose picture runs edge to edge. */
-  --edge: max(var(--gutter), calc(50cqi - 54rem + var(--gutter)));
-  --section: clamp(5rem, 10vw, 9.5rem);
-  --header: 4.25rem;
-
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
   --body: var(--font), system-ui, sans-serif;
-  --tight: -0.035em;
-  --wide: 125%;
-  --lead-h1: 0.84;
-  --lead-h2: 0.95;
+  --tight: -0.03em;
+
+  /* Where a line of text begins and ends, for the lines that are drawn under links. */
+  --start: 0%;
+  --end: 100%;
+}
+
+:root[dir="rtl"] {
+  --start: 100%;
+  --end: 0%;
 }
 
 /* Arabic letters join and carry marks above and below, so no tightening and more room. */
 :root[lang="ar"] {
   --tight: 0;
-  --wide: 100%;
-  --lead-h1: 1.26;
-  --lead-h2: 1.25;
 }
 
 *,
@@ -43,8 +39,6 @@
 }
 
 html {
-  scroll-padding-top: 1.5rem;
-  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
@@ -55,48 +49,40 @@ html {
 }
 
 body {
-  font: 420 1.0625rem/1.6 var(--body);
-  color: var(--ink);
-  background: var(--paper);
+  font: 350 1.0625rem/1.65 var(--body);
+  color: var(--black);
+  background: var(--white);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 :root[lang="ar"] body {
-  font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 h1,
 h2,
-h3,
-.display {
-  font-weight: 900;
-  font-stretch: var(--wide);
+h3 {
+  font-weight: 600;
   letter-spacing: var(--tight);
-}
-
-h1 {
-  line-height: var(--lead-h1);
-}
-
-h2 {
-  font-size: clamp(2.375rem, 1.1rem + 5.2vw, 6.25rem);
-  line-height: var(--lead-h2);
   text-wrap: balance;
 }
 
-:root[lang="ar"] h2 {
-  font-size: clamp(2.125rem, 1rem + 4.6vw, 5.5rem);
+h1 {
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  line-height: 1.1;
 }
 
 h3 {
-  font-size: 1.375rem;
-  line-height: 1.15;
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
-:root[lang="ar"] h3 {
-  line-height: 1.45;
+:root[lang="ar"] :is(h1, h2, h3) {
+  line-height: 1.35;
 }
 
 p {
@@ -107,6 +93,10 @@ ul,
 ol {
   list-style: none;
   padding: 0;
+}
+
+dd {
+  margin: 0;
 }
 
 img,
@@ -120,16 +110,10 @@ a {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: inherit;
-}
-
-button {
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
 }
 
 :focus-visible {
@@ -138,104 +122,109 @@ button {
 }
 
 ::selection {
-  background: var(--red);
   color: var(--white);
-}
-
-main {
-  container-type: inline-size;
+  background: var(--red);
 }
 
 .wrap {
   width: 100%;
-  max-width: 108rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .lead {
-  max-width: 36ch;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  line-height: 1.45;
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
 }
 
 :root[lang="ar"] .lead {
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
+/* Small and solid. On hover a second colour rises through it, and on press it gives a little. The colours can
+   be changed where a button stands on another background. */
 .button {
+  --face: var(--red);
+  --fill: var(--white);
+  --on-fill: var(--black);
+
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75em;
-  min-height: 3.5rem;
-  padding: 0.85em 1.5em;
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.2;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
   text-align: center;
   text-decoration: none;
   color: var(--white);
-  background: var(--ink);
-  transition: background-color 0.2s, color 0.2s, translate 0.12s;
+  background: linear-gradient(var(--fill) 0 0) 0 100% / 100% 0% no-repeat var(--face);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-size 0.3s cubic-bezier(0.65, 0, 0.2, 1),
+    color 0.1s 0.1s,
+    scale 0.2s;
 }
 
-:root[lang="ar"] .button {
-  font-weight: 700;
-  line-height: 1.5;
+/* So a press at the very edge still counts when the button gives. */
+.button::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem;
 }
 
-.button svg {
-  flex: none;
-  width: 1.4em;
-  height: 1.4em;
-}
-
-.button:hover {
-  background: var(--red);
+@media (hover: hover) {
+  .button:hover {
+    color: var(--on-fill);
+    background-size: 100% 100%;
+  }
 }
 
 .button:active {
-  translate: 0 2px;
+  scale: 0.96;
 }
 
-.button.onRed {
-  color: var(--ink);
-  background: var(--white);
-}
-
-.button.onRed:hover {
-  color: var(--white);
-  background: var(--ink);
-}
-
-.textLink {
+.link {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
+  min-height: 2.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  /* A thin line that is always there, and a thick one that is drawn over it on hover. */
+  background:
+    linear-gradient(currentColor 0 0) 0 calc(50% + 0.9em) / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) var(--end) calc(50% + 0.9em) / 0% 3px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.65, 0, 0.2, 1);
 }
 
-.textLink:hover {
-  text-decoration-thickness: 4px;
+.link:hover {
+  background-position:
+    0 calc(50% + 0.9em),
+    var(--start) calc(50% + 0.9em);
+  background-size:
+    100% 1px,
+    100% 3px;
 }
 
-[dir="rtl"] .arrow {
-  scale: -1 1;
+.link:active {
+  translate: 0 0.125rem;
 }
 
 .skip {
   position: fixed;
-  z-index: 100;
+  z-index: 10;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
   padding: 0.75rem 1.25rem;
-  font-weight: 700;
-  color: var(--white);
-  background: var(--ink);
+  color: var(--black);
+  background: var(--white);
 }
 
 .skip:not(:focus) {
@@ -246,18 +235,25 @@ main:focus {
   outline: none;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+@media (forced-colors: active) {
+  .button {
+    border: 2px solid;
+    background-image: none;
+  }
 }
 
-@media (forced-colors: active) {
+/* Colours still change for people who asked for less motion, but nothing slides or jumps. */
+@media (prefers-reduced-motion: reduce) {
   .button,
-  .skip {
-    border: 2px solid;
+  .link {
+    transition: none;
+  }
+
+  .button:active {
+    scale: none;
+  }
+
+  .link:active {
+    translate: none;
   }
 }

@@ -25,3 +25,13 @@
   margin-block: 0.5rem 1.5rem;
   color: var(--soft);
 }
+
+/* White would vanish on this white page, both as the colour that slides in and as the focus ring. */
+.page :global(.button) {
+  --fill: var(--black);
+  --on-fill: var(--white);
+}
+
+.page :focus-visible {
+  outline-color: var(--black);
+}

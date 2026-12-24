@@ -1,20 +1,21 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Alexandria } from "next/font/google";
+import { Readex_Pro } from "next/font/google";
 import Image from "next/image";
 import { ar } from "@/content/ar";
 import { en } from "@/content/en";
 import styles from "./not-found.module.css";
 
 // Its own copy without preload: Next.js would otherwise preload it on the English page too.
-const alexandria = Alexandria({ subsets: ["arabic", "latin"], variable: "--font", display: "swap", preload: false });
+const readex = Readex_Pro({ subsets: ["arabic", "latin"], variable: "--font", display: "swap", preload: false });
 
 export const metadata: Metadata = { title: `404 | ${ar.brand}` };
 
 /** Shown for any address that doesn't exist, so it speaks both languages. */
 export default function NotFound() {
   return (
-    <html lang="ar" dir="rtl" className={alexandria.variable}>
+    // The build drops -webkit-text-size-adjust from CSS files. Without it iPhones enlarge the text when turned sideways.
+    <html lang="ar" dir="rtl" className={readex.variable} style={{ WebkitTextSizeAdjust: "100%" }}>
       <body>
         <main className={styles.page}>
           <Image src="/brand/m7-academy-crest.svg" alt="" width={200} height={200} loading="eager" unoptimized />

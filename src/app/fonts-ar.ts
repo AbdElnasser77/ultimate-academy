@@ -1,8 +1,4 @@
-import { Alexandria } from "next/font/google";
+import { Readex_Pro } from "next/font/google";
 
-/** Used for everything on the Arabic page, headlines included. */
-export const alexandria = Alexandria({
-  subsets: ["arabic", "latin"],
-  variable: "--font",
-  display: "swap",
-});
+/** One family for both languages. `subsets` only decides which letters load first. */
+export const readex = Readex_Pro({ subsets: ["arabic", "latin"], variable: "--font", display: "swap" });

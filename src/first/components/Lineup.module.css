@@ -1,0 +1,132 @@
+.section {
+  padding-block: var(--section);
+  background: var(--paper);
+}
+
+.head {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pitch {
+  position: relative;
+  max-width: 34rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+.pitch svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 6;
+}
+
+.pitch svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.wide {
+  display: none !important;
+}
+
+.lines {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  min-height: max(36rem, min(160cqi, 54rem));
+  padding: 1.5rem 0.5rem;
+}
+
+.line ul {
+  display: flex;
+  justify-content: space-around;
+}
+
+.player {
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  padding-inline: 0.15rem;
+  text-align: center;
+}
+
+.player span {
+  font-size: 3.25rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.player b {
+  max-width: 9ch;
+  font-size: 0.9375rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+:root[lang="ar"] .player b {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (width >= 62rem) {
+  .head {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 3rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .pitch {
+    max-width: 108rem;
+    padding-inline: var(--gutter);
+  }
+
+  .pitch svg {
+    inset-inline: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+  }
+
+  .wide {
+    display: block !important;
+  }
+
+  .tall {
+    display: none !important;
+  }
+
+  .lines {
+    display: grid;
+    grid-template-columns: 0.72fr 1.05fr 1fr 0.72fr;
+    min-height: max(26rem, calc(50cqi - var(--gutter)));
+    padding: 1.5rem 0;
+  }
+
+  .line,
+  .line ul {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-around;
+  }
+
+  .player {
+    flex: none;
+  }
+
+  .player span {
+    font-size: clamp(3.5rem, 6.2vw, 7rem);
+    line-height: 0.85;
+  }
+
+  .player b {
+    max-width: none;
+    font-size: clamp(1.0625rem, 0.7rem + 0.7vw, 1.375rem);
+  }
+}
