@@ -16,13 +16,15 @@ if (process.env.NODE_ENV === "production") {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // Once a design is chosen, the first design's addresses lead to the second one.
+  // Once a design is chosen, the other designs' addresses lead to the second one.
   redirects: async () =>
     site.compareDesigns
       ? []
       : [
           { source: "/design-1", destination: "/", permanent: false },
           { source: "/design-1/en", destination: "/en", permanent: false },
+          { source: "/design-3/en/:page*", destination: "/en", permanent: false },
+          { source: "/design-3/:page*", destination: "/", permanent: false },
         ],
   images: {
     formats: ["image/avif", "image/webp"],

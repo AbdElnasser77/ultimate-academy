@@ -1,0 +1,1126 @@
+/* Hero: the picture fills it. Its left half is dark and empty, so the words stand there in both languages.
+   On phones only its right half shows, above the words. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* Goes up behind the two rows above it. */
+  margin-block-start: calc(-1 * (var(--top) + var(--sections)));
+  scroll-margin-block-start: 10rem;
+  background: var(--black);
+}
+
+.photos {
+  position: absolute;
+  z-index: -1;
+  /* Starts at the second row, so neither row covers the player's head. */
+  inset: calc(var(--top) - 1rem) 0 auto;
+  height: min(25rem, 104vw);
+  mask-image: linear-gradient(transparent, #000 4rem 52%, rgb(0 0 0 / 0.3) 78%, transparent 97%);
+}
+
+.photos > div {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s;
+}
+
+.photos > [data-current="false"] {
+  opacity: 0;
+}
+
+.photos :is(img, video) {
+  object-fit: cover;
+  object-position: 96% 0;
+}
+
+.photos > :not(:first-child) :is(img, video) {
+  object-position: 50% 0;
+}
+
+/* Has faces near its upper edge, so it starts lower, just behind the header's second row. */
+.photos > :nth-child(3) {
+  top: 2.25rem;
+}
+
+.photos video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.photos video[data-started="false"] {
+  opacity: 0;
+}
+
+/* Bright things move behind the header and the slide buttons here. */
+.photos > :not(:first-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(11 10 11 / 0.75), transparent 9rem 45%, rgb(11 10 11 / 0.7) 68%);
+}
+
+/* Shade behind the header. */
+.photos::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(rgb(11 10 11 / 0.85), transparent);
+}
+
+.heroText {
+  display: grid;
+  gap: 2rem;
+  padding-block: min(22rem, 91vw) 2rem;
+}
+
+.kicker {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+:root[lang="en"] .kicker {
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-block: 0.25rem 0.5rem;
+  font-size: clamp(1.5rem, 8.5vw, 3.5rem);
+  line-height: 1.3;
+}
+
+:root[lang="en"] .hero h1 {
+  margin-block: 0.75rem;
+  font-size: clamp(1.375rem, 7.6vw, 3.25rem);
+  line-height: 1.12;
+}
+
+.hero h1 > span {
+  display: block;
+}
+
+.hero em {
+  font-style: inherit;
+  color: var(--bright);
+}
+
+.motto {
+  font-size: clamp(1.125rem, 0.95rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-block: 0.75rem 1.5rem;
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Both buttons share one line on phones. */
+@media (width < 30rem) {
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .actions :global(.button) {
+    gap: 0.5rem;
+    padding-inline: 0.8125rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.joinLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* From here the header has this button. */
+@media (min-width: 40rem) {
+  .joinLink {
+    display: none;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* The federation's place. The dashed line marks what is still missing, everywhere on the page. */
+.partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.partner img {
+  width: auto;
+  height: 3rem;
+}
+
+.pending {
+  padding: 0.75rem 1.125rem;
+  border: 1px dashed rgb(255 255 255 / 0.5);
+  border-radius: 0.5rem;
+  color: #d9d6da;
+}
+
+.foot .pending {
+  max-width: none;
+  background: rgb(11 10 11 / 0.55);
+}
+
+/* On phones they lie on the photo, across from the words. */
+.controls {
+  position: absolute;
+  inset-block-start: min(18.75rem, 77vw);
+  inset-inline-end: calc(var(--gutter) - 0.875rem);
+  display: flex;
+  gap: 0.25rem;
+}
+
+.controls button {
+  width: 2rem;
+}
+
+/* Thin lines, but a full 44 pixels for a finger. */
+.controls button {
+  display: grid;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.controls span {
+  height: 3px;
+  background: rgb(255 255 255 / 0.4);
+  transition: background-color 0.2s;
+}
+
+.controls :is(button:hover, [aria-current="true"]) span {
+  background: var(--white);
+}
+
+.controls .pause {
+  justify-items: center;
+  width: 2.75rem;
+}
+
+.video {
+  width: min(60rem, 100vw - 2rem);
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: var(--white);
+  background: #161416;
+}
+
+.video::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+.video > div {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.video :is(video, p) {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  text-align: center;
+  background: var(--black);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pillars li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.375rem;
+  padding-inline: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The slashes between them lean like the logo. */
+.pillars li + li::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: rgb(255 255 255 / 0.45);
+  transform: skewX(-14deg);
+}
+
+.pillars svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--bright);
+}
+
+.pillars b {
+  display: block;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    display: grid;
+    min-height: clamp(38rem, 100svh - var(--bar, 0px), 62rem);
+  }
+
+  .photos {
+    inset: 0;
+    height: auto;
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+
+  /* On narrow windows this keeps both the empty side and the player in view. */
+  .photos img {
+    object-position: 45% 30%;
+  }
+
+  /* The others have no empty side, so they only take the right side and fade towards the words. */
+  .photos > :not(:first-child) {
+    left: auto;
+    width: 60%;
+    mask-image: linear-gradient(90deg, transparent, #000 45%);
+  }
+
+  .photos > :not(:first-child)::after {
+    background: linear-gradient(rgb(11 10 11 / 0.75), transparent 11rem);
+  }
+
+  /* Also calms the lights behind the words. */
+  .photos::after {
+    inset: 0;
+    height: auto;
+    background:
+      linear-gradient(rgb(11 10 11 / 0.7), transparent 7rem),
+      linear-gradient(90deg, rgb(11 10 11 / 0.75), rgb(11 10 11 / 0.45) 35%, transparent 58%);
+  }
+
+  .heroText {
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    padding-block: calc(var(--top) + var(--sections) + 1.5rem) 2rem;
+  }
+
+  /* Holds the words on the left, also in Arabic. */
+  .heroText > div:first-child {
+    justify-self: left;
+    width: min-content;
+  }
+
+  .foot {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+    /* The order stays the same in Arabic: icons under the words, the rest on the right. */
+    direction: ltr;
+  }
+
+  .foot > * {
+    direction: ltr;
+  }
+
+  :root[dir="rtl"] .foot > * {
+    direction: rtl;
+  }
+
+  .controls {
+    position: static;
+  }
+
+  .controls button {
+    width: 2.75rem;
+  }
+
+  .lead {
+    max-width: none;
+  }
+
+  .actions {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .kicker::after {
+    content: "";
+    flex: 1;
+    max-width: 9rem;
+    height: 2px;
+    background: var(--bright);
+  }
+
+  .hero h1 {
+    /* Also follows the height of the screen, so the row at the bottom is in view on a short laptop. */
+    font-size: clamp(2.5rem, min(5vw, 11svh), 5.75rem);
+    white-space: nowrap;
+  }
+
+  /* The English line is longer, and has to end before the monitor as well. */
+  :root[lang="en"] .hero h1 {
+    font-size: clamp(2.25rem, min(4.1vw, 10svh), 4.75rem);
+  }
+
+  .pillars {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .pillars li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-inline: clamp(0.75rem, 4vw - 2rem, 2.75rem);
+    font-size: 1.0625rem;
+    text-align: start;
+  }
+
+  .pillars li:first-child {
+    padding-inline-start: 0;
+  }
+
+  .pillars li:last-child {
+    padding-inline-end: 0;
+  }
+
+  .pillars svg {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .pillars b {
+    font-size: 2rem;
+  }
+}
+
+@media (60rem <= width < 80rem) {
+  .photos > :nth-child(3) {
+    top: calc(var(--top) + var(--sections) - 2rem);
+  }
+}
+
+/* The header is see-through from here. */
+@media (min-width: 80rem) {
+  .photos > :nth-child(3) {
+    top: 0;
+  }
+}
+
+/* On very wide screens the picture keeps growing, so the words move outwards with it. */
+@media (min-width: 100rem) {
+  .heroText {
+    max-width: 120rem;
+  }
+}
+
+/* A phone held sideways: the player stands beside the words here too. */
+@media (height < 30rem) and (40rem <= width < 60rem) {
+  .photos {
+    inset: 0 0 0 auto;
+    width: 52vw;
+    height: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(#000 60%, transparent);
+    mask-composite: intersect;
+  }
+
+  .photos > :not(:first-child) {
+    inset: calc(var(--top) + var(--sections) - 2rem) 0 auto;
+    height: 21rem;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+
+  .heroText {
+    padding-block: calc(var(--top) + var(--sections) + 0.75rem) 1.5rem;
+  }
+
+  .heroText > div:first-child {
+    justify-self: left;
+    width: 52vw;
+  }
+
+  /* On the photo, so on the right in both languages. */
+  .controls {
+    inset-inline: auto;
+    right: calc(var(--gutter) - 0.875rem);
+  }
+
+  .hero h1,
+  :root[lang="en"] .hero h1 {
+    margin-block: 0.25rem;
+    font-size: 4.4vw;
+  }
+}
+
+/* Sections. Their titles stop just below the bar that stays at the top. */
+.section,
+.band,
+.vision,
+.partners {
+  padding-block: var(--section);
+  scroll-margin-block-start: calc(var(--sections) - 1.5rem);
+}
+
+.band {
+  background: #161416;
+}
+
+.head {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+
+.head p {
+  max-width: 38rem;
+  color: var(--soft);
+}
+
+/* A short slash of the logo before each point. */
+.points {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.points li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc((1lh - 1rem) / 2);
+  inset-inline-start: 0.25rem;
+  width: 0.3125rem;
+  height: 1rem;
+  background: var(--bright);
+  transform: skewX(-20deg);
+}
+
+/* About */
+.about {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.statement {
+  margin-block: 1.25rem 2rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.parts {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-end: 2rem;
+}
+
+.parts p,
+.panel p,
+.journey p,
+.programs p,
+.coaches dd,
+.faq details p {
+  color: var(--soft);
+}
+
+/* All the photos below the banner lean like the logo. */
+.photo {
+  --lean: 2.5rem;
+
+  position: relative;
+  height: 14rem;
+  background: #1a181a;
+  overflow: clip;
+  clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.aboutPhoto {
+  height: 17rem;
+}
+
+/* Between phones and desktops a fixed height would cut the heads off. */
+@media (30rem <= width < 60rem) {
+  .photo.photo {
+    width: 100%;
+    max-width: 36rem;
+    height: auto;
+    aspect-ratio: 36 / 26;
+  }
+}
+
+@media (min-width: 40rem) {
+  .parts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .about {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .aboutPhoto {
+    --lean: 4rem;
+
+    height: 25rem;
+  }
+}
+
+/* Vision and mission */
+.vision {
+  background: var(--red);
+}
+
+.vision dl {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.vision dt {
+  font-weight: 600;
+}
+
+.vision dd {
+  margin-block-start: 0.25rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (min-width: 60rem) {
+  .vision dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .vision dl > div + div {
+    position: relative;
+  }
+
+  .vision dl > div + div::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -3rem;
+    width: 2px;
+    background: rgb(255 255 255 / 0.6);
+    transform: skewX(-14deg);
+  }
+}
+
+/* Who it is for */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0.25rem var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.125rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 2rem;
+  font-weight: 600;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.tabs button:hover {
+  border-color: var(--white);
+}
+
+.tabs [aria-selected="true"] {
+  border-color: var(--white);
+  color: var(--black);
+  background: var(--white);
+}
+
+.panels {
+  display: grid;
+  margin-block-start: 2rem;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  transition: opacity 0.3s;
+}
+
+.panel[data-current="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+
+.panel h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 800;
+}
+
+.panel p {
+  max-width: 36rem;
+  margin-block: 0.5rem 1.25rem;
+}
+
+.panel .points {
+  margin-block-end: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* On phones the photo changes right under the choice, above the words. */
+.groupPhoto {
+  order: -1;
+  height: 16rem;
+}
+
+/* Keeps the faces in view. */
+.groupPhoto img {
+  object-position: 50% 20%;
+}
+
+@media (min-width: 60rem) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .groupPhoto {
+    --lean: 4rem;
+
+    order: 0;
+    height: 25rem;
+  }
+}
+
+/* The player's journey: down the page on phones, across it on larger screens. */
+.journey {
+  display: grid;
+}
+
+.journey li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem;
+  padding-block-end: 2rem;
+}
+
+.journey li:last-child {
+  padding-block-end: 0;
+}
+
+.journey b {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--red);
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.journey li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 2.5rem 0;
+  inset-inline-start: 1.1875rem;
+  width: 2px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+@media (min-width: 60rem) {
+  .journey {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.75rem;
+  }
+
+  .journey li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 0;
+  }
+
+  .journey li:not(:last-child)::before {
+    inset: 1.1875rem -1.75rem auto 2.75rem;
+    width: auto;
+    height: 2px;
+  }
+
+  :root[dir="rtl"] .journey li:not(:last-child)::before {
+    inset: 1.1875rem 2.75rem auto -1.75rem;
+  }
+}
+
+/* Two programs */
+.programs {
+  display: grid;
+  gap: 3rem;
+}
+
+.programs > li {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+
+.programPhoto {
+  width: 100%;
+  margin-block-end: 1.5rem;
+}
+
+.programs h3 {
+  font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+  font-weight: 800;
+}
+
+.programs .points {
+  margin-block: 1.25rem;
+}
+
+.programs dl {
+  width: 100%;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.programs dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.programs dt {
+  font-weight: 600;
+}
+
+.programs dd {
+  color: var(--soft);
+  text-align: end;
+}
+
+.previewLink {
+  display: inline-block;
+  margin-block-start: 3rem;
+}
+
+.previewLink:hover {
+  border-color: var(--white);
+}
+
+@media (min-width: 60rem) {
+  .programs {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .programPhoto {
+    --lean: 4rem;
+
+    height: 18rem;
+  }
+}
+
+/* Coaches */
+.coaches {
+  display: grid;
+  gap: 2rem;
+}
+
+.coaches li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.portrait {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  background: #232023;
+}
+
+.portrait img {
+  object-fit: cover;
+}
+
+.portrait svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  color: #3a363b;
+}
+
+.emptyCoach .portrait {
+  border: 1px dashed rgb(255 255 255 / 0.5);
+}
+
+.coaches dl {
+  margin-block-start: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.coaches dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.coaches dt {
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .coaches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .coaches li {
+    grid-template-columns: minmax(6.5rem, 9rem) 1fr;
+  }
+}
+
+/* Partnerships */
+.partners {
+  background: var(--red);
+}
+
+.partners > div {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.partners > div > div:first-child p {
+  max-width: 34rem;
+  margin-block-start: 0.75rem;
+}
+
+.partnersPhoto {
+  margin-block: 1.75rem 1.25rem;
+}
+
+.partners .pending {
+  color: var(--white);
+}
+
+.partners form {
+  --error: var(--white);
+  --mark: var(--black);
+}
+
+.partners form :global(.button) {
+  --face: var(--black);
+}
+
+@media (min-width: 60rem) {
+  .partners > div {
+    grid-template-columns: 5fr 8fr;
+    gap: 3rem;
+  }
+
+  .partnersPhoto {
+    --lean: 3rem;
+
+    height: 17rem;
+  }
+}
+
+/* News */
+.news {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.news li:not(.pending) {
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--bright);
+}
+
+.news p:first-child {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .news {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Questions and contact */
+.faq {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.faq h2 + p {
+  margin-block: 0.75rem 1.25rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.faq details {
+  border-block-start: 1px solid var(--line);
+}
+
+.faq details:last-child {
+  border-block-end: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.125rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--bright) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--bright) 0 0) center / 2px 100% no-repeat;
+  transition: background-size 0.25s;
+}
+
+.faq [open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0%;
+}
+
+.faq details p {
+  max-width: 42rem;
+  padding-block-end: 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .faq {
+    grid-template-columns: 5fr 8fr;
+    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photos > div,
+  .panel,
+  .tabs button,
+  .controls span,
+  .faq summary::after {
+    transition: none;
+  }
+
+  /* Nothing changes by itself, so there is nothing to stop. */
+  .controls .pause {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .controls span,
+  .journey b,
+  .points li::before,
+  .faq summary::after {
+    forced-color-adjust: none;
+  }
+
+  .tabs [aria-selected="true"] {
+    border-width: 3px;
+  }
+}

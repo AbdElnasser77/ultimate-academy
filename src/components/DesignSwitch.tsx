@@ -2,12 +2,12 @@ import { site } from "@/config/site";
 import styles from "./DesignSwitch.module.css";
 
 const designs = {
-  ar: { label: "اختر التصميم", names: ["التصميم الأول", "التصميم الثاني"], hrefs: ["/design-1", "/"] },
-  en: { label: "Choose a design", names: ["Design 1", "Design 2"], hrefs: ["/design-1/en", "/en"] },
+  ar: { label: "اختر التصميم", names: ["التصميم الأول", "التصميم الثاني", "التصميم الثالث"], hrefs: ["/design-1", "/", "/design-3"] },
+  en: { label: "Choose a design", names: ["Design 1", "Design 2", "Design 3"], hrefs: ["/design-1/en", "/en", "/design-3/en"] },
 };
 
-/** Two buttons above both designs, for comparing them. `compareDesigns` in src/config/site.ts takes them away. */
-export function DesignSwitch({ current, locale }: { current: 1 | 2; locale: "ar" | "en" }) {
+/** Three buttons above every design, for comparing them. `compareDesigns` in src/config/site.ts takes them away. */
+export function DesignSwitch({ current, locale }: { current: 1 | 2 | 3; locale: "ar" | "en" }) {
   if (!site.compareDesigns) return null;
   const { label, names, hrefs } = designs[locale];
 

@@ -40,8 +40,8 @@ export const site = {
   groupSize: later,
 
   /**
-   * The two buttons at the very top that switch between the first and the second design. Set to `false` once
-   * the second one is chosen: the buttons go, and the first design's address (/design-1) leads to the second.
+   * The buttons at the very top that switch between the three designs. Set to `false` once the second one is
+   * chosen: the buttons go, and the addresses of the others (/design-1, /design-3) lead to the second.
    */
   compareDesigns: true,
 

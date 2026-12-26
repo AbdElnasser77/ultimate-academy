@@ -1,13 +1,13 @@
-/* Used by both designs, so it brings its own colours and leans on neither design's shared styles. */
+/* Used by all three designs, so it brings its own colours and leans on no design's shared styles. */
 :root:has(.bar) {
-  /* Both heroes subtract this, so they still end at the bottom of the screen. */
+  /* The heroes subtract this, so they still end at the bottom of the screen. */
   --bar: 2.75rem;
 }
 
 .bar {
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
+  gap: min(0.5rem, 2vw);
   height: 2.75rem;
   color: #fff;
   background: #000;
@@ -19,8 +19,8 @@
   z-index: 0;
   display: flex;
   align-items: center;
-  padding-inline: min(1rem, 4vw);
-  font-size: min(0.875rem, 4vw);
+  padding-inline: min(1rem, 2.5vw);
+  font-size: min(0.875rem, 3.6vw);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
