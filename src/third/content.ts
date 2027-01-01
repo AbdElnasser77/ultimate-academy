@@ -17,8 +17,8 @@ const ar = {
   brand: "أكاديمية ام سفن",
   brandWord: "أكاديمية",
   skip: "انتقل إلى المحتوى",
-  /** The other language, in the pill with the flag. */
-  other: { base: "/en", home: "/en", label: "English", short: "EN", lang: "en" as Locale },
+  /** The other language, for the AR / EN button. */
+  other: { base: "/en", home: "/en", label: "English", lang: "en" as Locale },
   join: "انضم لقائمة الانتظار",
   back: "العودة إلى الأكاديمية",
 
@@ -224,7 +224,6 @@ const ar = {
     optional: "اختياري",
     sending: "جارٍ الإرسال…",
     failed: "لم يصل طلبك. حاول مرة أخرى أو راسلنا على واتساب.",
-    preview: "نسخة للمعاينة: بياناتك لا تُرسل ولا تُحفظ.",
   },
 
   waitlist: {
@@ -245,12 +244,11 @@ const ar = {
     consent: "أنا ولي أمر اللاعب، وأوافق على تسجيله وعلى تواصل الأكاديمية معي.",
     consentError: "نحتاج إلى موافقة ولي الأمر لتسجيل من هم دون 18 عاماً.",
     submit: "انضم للقائمة",
-    note: "التسجيل المسبق لا يحجز مقعداً.",
     done: {
       title: "أنت على القائمة.",
       body: "سنتواصل معك على {contact} عند فتح الحجز.",
       message: "رسالة التأكيد التي تصل تلقائياً",
-      confirmation: "مرحباً {name}، سجّلنا اهتمامك ببرنامج «{program}». هذا تسجيل مسبق ولا يحجز مقعداً. سنرسل لك الأسعار والمواعيد عند فتح الحجز.",
+      confirmation: "مرحباً {name}، سجّلنا اهتمامك ببرنامج «{program}». سنرسل لك الأسعار والمواعيد عند فتح الحجز.",
     },
   },
 
@@ -312,7 +310,14 @@ const ar = {
   },
 
   footer: {
-    store: "زيارة متجر ام سفن",
+    label: "روابط أسفل الصفحة",
+    about: "أكاديمية إماراتية لتدريب لاعبي EA\u00a0FC.",
+    academy: "الأكاديمية",
+    joinUs: "انضم إلينا",
+    contact: "تواصل معنا",
+    whatsapp: "واتساب",
+    questions: "الأسئلة الشائعة",
+    store: "متجر ام سفن",
     rights: "جميع الحقوق محفوظة.",
     disclaimer:
       "أكاديمية ام سفن غير تابعة لشركات Electronic Arts أو Sony أو Microsoft، ولا ترعاها هذه الشركات ولا تؤيدها. EA SPORTS FC وPlayStation وXbox علامات تجارية مملوكة لأصحابها.",
@@ -341,7 +346,7 @@ const en: Words = {
   brand: "M7 Academy",
   brandWord: "Academy",
   skip: "Skip to content",
-  other: { base: "", home: "/", label: "العربية", short: "ع", lang: "ar" },
+  other: { base: "", home: "/", label: "العربية", lang: "ar" },
   join: "Join the waiting list",
   back: "Back to the academy",
 
@@ -542,7 +547,6 @@ const en: Words = {
     optional: "optional",
     sending: "Sending…",
     failed: "Your request didn't go through. Try again, or message us on WhatsApp.",
-    preview: "Preview version: your details are not sent or stored.",
   },
 
   waitlist: {
@@ -562,12 +566,11 @@ const en: Words = {
     consent: "I am the player's guardian. I agree to their registration and to the academy contacting me.",
     consentError: "We need a guardian's consent to register a player under 18.",
     submit: "Join the list",
-    note: "Pre-registration does not reserve a place.",
     done: {
       title: "You're on the list.",
       body: "We'll contact you at {contact} when booking opens.",
       message: "The confirmation that is sent automatically",
-      confirmation: "Hello {name}, we've noted your interest in “{program}”. This is pre-registration and does not reserve a place. We'll send you prices and times when booking opens.",
+      confirmation: "Hello {name}, we've noted your interest in “{program}”. We'll send you prices and times when booking opens.",
     },
   },
 
@@ -628,7 +631,14 @@ const en: Words = {
   },
 
   footer: {
-    store: "Visit M7 Store",
+    label: "Links at the end of the page",
+    about: "An Emirati academy for EA\u00a0FC players.",
+    academy: "The academy",
+    joinUs: "Join us",
+    contact: "Contact",
+    whatsapp: "WhatsApp",
+    questions: "FAQ",
+    store: "M7 Store",
     rights: "All rights reserved.",
     disclaimer:
       "M7 Academy is not affiliated with, sponsored by or endorsed by Electronic Arts, Sony or Microsoft. EA SPORTS FC, PlayStation and Xbox are trademarks of their owners.",

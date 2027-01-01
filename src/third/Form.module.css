@@ -162,13 +162,6 @@
   min-width: 10rem;
 }
 
-.preview {
-  padding: 0.625rem 1rem;
-  border: 1px dashed rgb(255 255 255 / 0.5);
-  border-radius: 0.5rem;
-  font-size: 0.9375rem;
-}
-
 .done {
   display: grid;
   justify-items: start;

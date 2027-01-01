@@ -6,7 +6,6 @@ import styles from "./Form.module.css";
 import type { Words } from "./content";
 import { Area, isContact, NewTitle, Select, Send, Text, useForm } from "./form";
 import { send } from "./send";
-import { settings } from "./settings";
 
 export function Cooperation({ partners, form }: { partners: Words["partners"]; form: Words["form"] }) {
   const [done, setDone] = useState<Record<string, string> | null>(null);
@@ -30,7 +29,6 @@ export function Cooperation({ partners, form }: { partners: Words["partners"]; f
         <p>
           <Fill text={partners.done.body} values={done} />
         </p>
-        {settings.preview && <p className={styles.preview}>{form.preview}</p>}
       </div>
     );
   }

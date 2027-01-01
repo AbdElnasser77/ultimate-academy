@@ -32,7 +32,7 @@ Railway builds the `design-2` branch from GitHub, in the project `m7-academy`, a
 | WhatsApp number, web address, M7 Store link | `src/config/site.ts` |
 | Where the forms leave the page | `src/third/send.ts` |
 | The home page | `src/third/Landing.tsx`, styles in `Landing.module.css` |
-| Header, footer and the frame of the smaller pages | `src/third/Header.tsx`, `SectionBar.tsx` (the sections on large screens), `Menu.tsx` (the menu on phones and tablets), `Footer.tsx`, `Page.tsx`, styles in `Shell.module.css` |
+| Header, footer and the frame of the smaller pages | `src/third/Header.tsx`, `SectionBar.tsx` (the sections on large screens), `Menu.tsx` (the menu on phones and tablets), `Page.tsx`, styles in `Shell.module.css`. The footer has its own `Footer.tsx` and `Footer.module.css` |
 | Colours, type, buttons | `src/third/globals.css` |
 | Photos and clips | `public/photos`, `public/third`, `public/video` |
 | Link preview images | `public/share` |
@@ -41,6 +41,7 @@ Railway builds the `design-2` branch from GitHub, in the project `m7-academy`, a
 
 ## Before you launch
 
+- [ ] **The forms don't send anything yet**, and the page no longer says so: a visitor reads "You're on the list", but nobody receives the request. Do the next step before you share the site with customers.
 - [ ] Connect `send.ts` to the academy's records and to the automatic confirmation. Then set `preview: false` in `settings.ts`, which removes the dashed places, the notes and `/book`, and lets search engines in. Until `send.ts` is connected, the forms then show an error instead of pretending to send.
 - [ ] **`whatsapp`** in `site.ts`: your number. Until it is set, WhatsApp opens without a recipient and messages do not reach you.
 - [ ] Fill in the coaches, news and packages. A coach's achievements must be proven, news must be confirmed.

@@ -1,0 +1,162 @@
+.footer {
+  position: relative;
+  padding-block: 3rem 2rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+  border-block-start: 1px solid var(--line);
+}
+
+/* A slash of the logo on the line above it. */
+.footer > div::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -3px;
+  width: 4.5rem;
+  height: 5px;
+  background: var(--red);
+  transform: skewX(-35deg);
+}
+
+.top {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.academy {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.25rem 1rem;
+}
+
+.academy img {
+  width: 5rem;
+  height: 5rem;
+}
+
+.academy :global(.button) {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* On phones the long list stands beside the two short ones. */
+.columns {
+  display: grid;
+  grid-template: auto 1fr / 1fr 1fr;
+  gap: 1.5rem 1.25rem;
+}
+
+.columns > :first-child {
+  grid-row: 1 / 3;
+}
+
+.columns h2 {
+  margin-block-end: 0.25rem;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 2.75rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer li a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.end ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.small {
+  margin-block-start: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #9a969d;
+}
+
+@media (min-width: 40rem) {
+  .columns {
+    grid-template: auto / repeat(3, 1fr);
+  }
+
+  .columns > :first-child {
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 60rem) {
+  .footer {
+    padding-block: 4.5rem 2.5rem;
+  }
+
+  .top {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .academy {
+    align-content: start;
+    gap: 1.5rem 1.25rem;
+  }
+
+  .academy img {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .columns {
+    gap: 2rem;
+  }
+
+  .columns h2 {
+    margin-block-end: 0.5rem;
+  }
+
+  .columns li a {
+    min-height: 2.25rem;
+  }
+
+  .end {
+    margin-block-start: 3.5rem;
+  }
+
+  .small {
+    margin-block-start: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer li a {
+    transition: none;
+  }
+}

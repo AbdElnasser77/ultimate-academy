@@ -26,7 +26,7 @@ export function Page({ words, path, title, lead, children }: { words: Words; pat
         <p className={styles.pageLead}>{lead}</p>
         {children}
       </main>
-      <Footer words={words} />
+      <Footer words={words} path={path} />
     </>
   );
 }

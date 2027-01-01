@@ -41,7 +41,6 @@ export function Waitlist({ form, waitlist, programs, home }: Props) {
         <p>
           <Fill text={waitlist.done.body} values={done} />
         </p>
-        <p>{waitlist.note}</p>
         {settings.preview && (
           <figure className={styles.message}>
             <figcaption>{waitlist.done.message}</figcaption>
@@ -50,7 +49,6 @@ export function Waitlist({ form, waitlist, programs, home }: Props) {
             </p>
           </figure>
         )}
-        {settings.preview && <p className={styles.preview}>{form.preview}</p>}
         <Link href={home.href} className="button outline">
           {home.label}
         </Link>
@@ -91,7 +89,6 @@ export function Waitlist({ form, waitlist, programs, home }: Props) {
       ) : (
         <Text name="contact" label={form.contact} error={errors.contact} contact />
       )}
-      <p>{waitlist.note}</p>
       <Send label={waitlist.submit} state={state} words={form} />
     </form>
   );
