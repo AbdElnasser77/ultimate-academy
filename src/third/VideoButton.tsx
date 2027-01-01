@@ -1,12 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./Landing.module.css";
 
 /** The video only loads once a visitor asks for it. */
 export function VideoButton({ video, label, empty, close }: { video: string; label: string; empty: string; close: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+
+  // Next.js keeps the page a visitor leaves. An open window there would block the page they go to.
+  useLayoutEffect(() => {
+    const box = dialog.current;
+    return () => box?.close();
+  }, []);
 
   return (
     <>

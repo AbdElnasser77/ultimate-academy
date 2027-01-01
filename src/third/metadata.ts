@@ -1,16 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/config/site";
+import { words as all } from "./content";
 import type { Words } from "./content";
+import { settings } from "./settings";
 
 export const viewport: Viewport = { themeColor: "#0b0a0b", colorScheme: "dark" };
 
-/** Kept out of search engines: it is only here to be compared with the other designs. */
-export function pageMetadata({ locale, meta, brand }: Words): Metadata {
+/** What all the pages of one language share. */
+export function siteMetadata({ locale, meta, brand }: Words): Metadata {
   return {
     metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
-    robots: { index: false, follow: false },
+    // Nothing to be found while the forms only pretend to send.
+    ...(site.searchable && !settings.preview ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       type: "website",
       siteName: brand,
@@ -20,5 +23,14 @@ export function pageMetadata({ locale, meta, brand }: Words): Metadata {
       images: [{ url: `/share/${locale}.jpg`, width: 1200, height: 630, alt: brand }],
     },
     twitter: { card: "summary_large_image" },
+  };
+}
+
+/** What belongs to one page: its address in both languages and, on the smaller pages, its own title. */
+export function pageMetadata({ base, home, brand }: Words, path = "", title = ""): Metadata {
+  const ar = path || all.ar.home;
+  return {
+    ...(title && { title: `${title} | ${brand}` }),
+    alternates: { canonical: path ? base + path : home, languages: { ar, en: all.en.base + path, "x-default": ar } },
   };
 }

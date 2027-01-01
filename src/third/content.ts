@@ -1,13 +1,15 @@
-import type { Locale } from "@/content/types";
+export type Locale = "ar" | "en";
 
 /**
- * All the words of the third design, following the academy's website brief of December 2026.
+ * All the words of the site, following the academy's website brief of December 2026.
  * Write "EA FC" as "EA\u00a0FC", so it never splits over two lines.
  */
 const ar = {
   locale: "ar" as Locale,
   dir: "rtl" as "rtl" | "ltr",
-  base: "/design-3",
+  /** What the addresses of the smaller pages begin with, and the address of the home page. */
+  base: "",
+  home: "/",
   meta: {
     title: "أكاديمية ام سفن | أكاديمية إماراتية لتدريب لاعبي EA FC",
     description: "نساعد لاعبي EA FC على فهم أخطائهم وتطوير مهاراتهم مع مدرّب والاستعداد للمنافسات. انضم لقائمة الانتظار.",
@@ -16,7 +18,7 @@ const ar = {
   brandWord: "أكاديمية",
   skip: "انتقل إلى المحتوى",
   /** The other language, in the pill with the flag. */
-  other: { base: "/design-3/en", label: "English", short: "EN", lang: "en" as Locale },
+  other: { base: "/en", home: "/en", label: "English", short: "EN", lang: "en" as Locale },
   join: "انضم لقائمة الانتظار",
   back: "العودة إلى الأكاديمية",
 
@@ -103,19 +105,11 @@ const ar = {
         action: { label: "شاهد رحلة اللاعب", href: "#journey" },
       },
       {
-        id: "universities",
-        name: "الجامعات",
-        title: "مواهب جامعتك في المنافسة.",
-        body: "نرحّب بالتعاون مع الجامعات في اكتشاف الطلاب الموهوبين وتدريبهم.",
-        points: ["اكتشاف المواهب بين الطلاب", "تدريب فريق الجامعة", "الاستعداد للبطولات"],
-        action: { label: "اطلب تعاوناً", href: "#partners" },
-      },
-      {
-        id: "schools",
-        name: "المدارس",
-        title: "وقت لعب له هدف.",
-        body: "نرحّب بالتعاون مع المدارس في تحويل اهتمام الطلاب باللعبة إلى تدريب منظّم.",
-        points: ["أنشطة تدريبية للطلاب", "أهداف واضحة لكل طالب", "موافقة ولي الأمر قبل المشاركة"],
+        id: "education",
+        name: "الجامعات والمدارس",
+        title: "مواهب طلابك في المنافسة.",
+        body: "نرحّب بالتعاون مع الجامعات والمدارس في اكتشاف الطلاب الموهوبين، وتحويل اهتمامهم باللعبة إلى تدريب منظّم.",
+        points: ["أنشطة تدريبية للطلاب", "إعداد فريق الجامعة أو المدرسة للبطولات", "أهداف واضحة لكل طالب", "موافقة ولي الأمر لمن هم دون 18 عاماً"],
         action: { label: "اطلب تعاوناً", href: "#partners" },
       },
       {
@@ -324,7 +318,13 @@ const ar = {
     rights: "جميع الحقوق محفوظة.",
     disclaimer:
       "أكاديمية ام سفن غير تابعة لشركات Electronic Arts أو Sony أو Microsoft، ولا ترعاها هذه الشركات ولا تؤيدها. EA SPORTS FC وPlayStation وXbox علامات تجارية مملوكة لأصحابها.",
-    photos: "الصورة الرئيسية مولّدة بالحاسوب، وباقي الصور والمقاطع من مكتبات عامة. ولا تُظهر لاعبينا أو قاعتنا.",
+    photos: "الصورة الرئيسية وصور قسم «لمن الأكاديمية؟» مولّدة بالحاسوب أو معدّلة به، وباقي الصور والمقاطع من مكتبات صور مجانية على الإنترنت. وجميع هذه الصور والمقاطع لا تُظهر الأكاديمية أو مدرّبيها أو لاعبيها.",
+  },
+
+  notFound: {
+    title: "خرجت الكرة من الملعب.",
+    body: "الصفحة التي تبحث عنها غير موجودة.",
+    home: "العودة إلى الصفحة الرئيسية",
   },
 };
 
@@ -334,7 +334,8 @@ export type ProgramId = Words["programs"]["items"][number]["id"];
 const en: Words = {
   locale: "en",
   dir: "ltr",
-  base: "/design-3/en",
+  base: "/en",
+  home: "/en",
   meta: {
     title: "M7 Academy | An Emirati academy for EA FC players",
     description: "We help EA FC players understand their mistakes, build their skills with a coach and get ready to compete. Join the waiting list.",
@@ -342,7 +343,7 @@ const en: Words = {
   brand: "M7 Academy",
   brandWord: "Academy",
   skip: "Skip to content",
-  other: { base: "/design-3", label: "العربية", short: "ع", lang: "ar" },
+  other: { base: "", home: "/", label: "العربية", short: "ع", lang: "ar" },
   join: "Join the waiting list",
   back: "Back to the academy",
 
@@ -425,19 +426,11 @@ const en: Words = {
         action: { label: "See the player journey", href: "#journey" },
       },
       {
-        id: "universities",
-        name: "Universities",
-        title: "Your university's talent, in competition.",
-        body: "We'd like to work with universities to find and train gifted students.",
-        points: ["Finding talent among students", "Training the university team", "Preparing for tournaments"],
-        action: { label: "Request a partnership", href: "#partners" },
-      },
-      {
-        id: "schools",
-        name: "Schools",
-        title: "Playing time with a purpose.",
-        body: "We'd like to work with schools to turn students' interest in the game into structured training.",
-        points: ["Training activities for students", "Clear goals for each student", "A guardian's consent before taking part"],
+        id: "education",
+        name: "Universities and schools",
+        title: "Your students' talent, in competition.",
+        body: "We'd like to work with universities and schools to find gifted students and turn their interest in the game into structured training.",
+        points: ["Training activities for students", "Preparing the university or school team for tournaments", "Clear goals for each student", "A guardian's consent for anyone under 18"],
         action: { label: "Request a partnership", href: "#partners" },
       },
       {
@@ -643,7 +636,13 @@ const en: Words = {
     rights: "All rights reserved.",
     disclaimer:
       "M7 Academy is not affiliated with, sponsored by or endorsed by Electronic Arts, Sony or Microsoft. EA SPORTS FC, PlayStation and Xbox are trademarks of their owners.",
-    photos: "The main picture is computer-generated. The other photos and the short clips are stock. They don't show our players or our venue.",
+    photos: "The main picture and those under “Who is the academy for?” were made or altered by computer. The other photos and the short clips are from free stock libraries. None of these pictures or clips shows the academy, its coaches or its players.",
+  },
+
+  notFound: {
+    title: "That one went out of play.",
+    body: "The page you were looking for isn't here.",
+    home: "Back to the home page",
   },
 };
 

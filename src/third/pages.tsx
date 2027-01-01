@@ -8,11 +8,11 @@ import type { Words } from "./content";
 import { settings } from "./settings";
 
 export function JoinPage({ words }: { words: Words }) {
-  const { form, waitlist, programs, base, back } = words;
+  const { form, waitlist, programs, home, back } = words;
   return (
     <Page words={words} path="/join" title={waitlist.title} lead={waitlist.lead}>
       <Fresh>
-        <Waitlist form={form} waitlist={waitlist} programs={programs.items} home={{ href: base, label: back }} />
+        <Waitlist form={form} waitlist={waitlist} programs={programs.items} home={{ href: home, label: back }} />
       </Fresh>
     </Page>
   );

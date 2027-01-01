@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DesignSwitch } from "@/components/DesignSwitch";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Audience } from "./Audience";
 import { Banner } from "./Banner";
@@ -30,7 +29,7 @@ const icons = [
 const programPhotos = { single: "/photos/football-red.webp", monthly: "/photos/levels-red.webp" };
 
 /**
- * The home page of the third design: ten sections in the order of the academy's brief. Its words are in ./content.ts,
+ * The home page: ten sections in the order of the academy's brief. Its words are in ./content.ts,
  * what the academy still has to supply in ./settings.ts.
  */
 export function Landing({ words }: { words: Words }) {
@@ -46,7 +45,6 @@ export function Landing({ words }: { words: Words }) {
         {words.skip}
       </a>
 
-      <DesignSwitch current={3} locale={locale} />
       <Header words={words} />
 
       <main id="main" tabIndex={-1}>

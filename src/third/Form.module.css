@@ -1,6 +1,6 @@
 .form {
   /* On black. The red section changes it. */
-  --error: #ff8a8f;
+  --error: var(--wrong, #ff8a8f);
 
   display: grid;
   gap: 1.5rem;
@@ -34,14 +34,14 @@
 }
 
 .field > :is(input, select, textarea) {
-  color-scheme: light;
+  color-scheme: var(--field-scheme, light);
   width: 100%;
   min-height: 3.25rem;
   padding: 0.625rem 1rem;
-  border: 2px solid transparent;
-  border-radius: 0.5rem;
-  color: var(--black);
-  background: var(--white);
+  border: 2px solid var(--field-line, transparent);
+  border-radius: var(--field-round, 0.5rem);
+  color: var(--field-ink, var(--black));
+  background: var(--field, var(--white));
 }
 
 .field textarea {
@@ -55,7 +55,7 @@
 /* Browsers put the arrow against the border, so a thick white border moves it inwards. */
 .field > select {
   padding-inline-end: 0;
-  border-inline-end: 0.75rem solid var(--white);
+  border-inline-end: 0.75rem solid var(--field, var(--white));
 }
 
 /* An outline, because the select's own border is already in use. */
@@ -66,7 +66,7 @@
 .error {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--error, #ff8a8f);
+  color: var(--error, var(--wrong, #ff8a8f));
 }
 
 .error:empty {
@@ -104,23 +104,23 @@
 
 .choice label {
   padding: 0.75rem 1rem;
-  border: 1px solid rgb(255 255 255 / 0.35);
-  border-radius: 0.5rem;
+  border: 1px solid var(--choice-line, rgb(255 255 255 / 0.35));
+  border-radius: var(--field-round, 0.5rem);
   font-weight: 600;
   transition: border-color 0.2s, background-color 0.2s;
 }
 
 .choice label:hover {
-  border-color: var(--white);
+  border-color: currentColor;
 }
 
 .choice label:has(:checked) {
   border-color: var(--bright);
-  background: rgb(217 15 28 / 0.22);
+  background: var(--chosen, rgb(217 15 28 / 0.22));
 }
 
 .choice label:has(:focus-visible) {
-  outline: 3px solid var(--white);
+  outline: 3px solid currentColor;
   outline-offset: 2px;
 }
 
@@ -164,8 +164,8 @@
 
 .preview {
   padding: 0.625rem 1rem;
-  border: 1px dashed rgb(255 255 255 / 0.5);
-  border-radius: 0.5rem;
+  border: 1px dashed var(--dash, rgb(255 255 255 / 0.5));
+  border-radius: var(--field-round, 0.5rem);
   font-size: 0.9375rem;
 }
 
@@ -189,8 +189,9 @@
   width: 100%;
   margin: 0;
   padding: 1.25rem;
-  border-radius: 0.5rem;
-  background: #1f1c1f;
+  border: 1px solid var(--panel-line, transparent);
+  border-radius: var(--field-round, 0.5rem);
+  background: var(--panel, #1f1c1f);
 }
 
 .message figcaption {
@@ -210,7 +211,7 @@
 
 .steps li {
   padding-block-start: 0.625rem;
-  border-block-start: 4px solid rgb(255 255 255 / 0.25);
+  border-block-start: 4px solid var(--step, rgb(255 255 255 / 0.25));
   color: var(--soft);
 }
 
@@ -221,7 +222,7 @@
 .steps [aria-current] {
   border-color: var(--bright);
   font-weight: 700;
-  color: var(--white);
+  color: inherit;
 }
 
 .rows {

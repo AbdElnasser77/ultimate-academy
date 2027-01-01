@@ -1,6 +1,9 @@
-import { Landing } from "@/components/Landing";
-import { en } from "@/content/en";
+import { words } from "@/third/content";
+import { Landing } from "@/third/Landing";
+import { pageMetadata } from "@/third/metadata";
+
+export const metadata = pageMetadata(words.en);
 
 export default function Page() {
-  return <Landing content={en} />;
+  return <Landing words={words.en} />;
 }

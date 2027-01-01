@@ -1,5 +1,5 @@
 /**
- * What the academy still has to supply for the third design. Everything else it says is in ./content.ts.
+ * What the academy still has to supply. Everything else the site says is in ./content.ts.
  * Empty entries show as marked empty places while `preview` is on, and disappear from the page when it is off.
  */
 
@@ -34,8 +34,8 @@ const none: Package = { price: "", sessions: "", minutes: "" };
 
 export const settings = {
   /**
-   * On: marked empty places, the walk-through of booking and payment (/design-3/book), and forms that only
-   * pretend to send. Off: none of that, and the forms refuse to send until ./send.ts is connected.
+   * On: marked empty places, the walk-through of booking and payment (/book), and forms that only pretend
+   * to send. Search engines are kept out. Off: none of that, and the forms refuse to send until ./send.ts is connected.
    */
   preview: true,
 

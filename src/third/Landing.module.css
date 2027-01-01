@@ -303,7 +303,7 @@
 @media (min-width: 60rem) {
   .hero {
     display: grid;
-    min-height: clamp(38rem, 100svh - var(--bar, 0px), 62rem);
+    min-height: clamp(38rem, 100svh, 62rem);
   }
 
   .photos {
@@ -675,6 +675,12 @@
   scrollbar-width: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .tabs {
+    scroll-behavior: smooth;
+  }
+}
+
 .tabs button {
   flex: none;
   min-height: 2.75rem;
@@ -738,9 +744,14 @@
   height: 16rem;
 }
 
-/* Keeps the faces in view. */
-.groupPhoto img {
-  object-position: 50% 20%;
+/* From the pointing hand to the player. */
+.groupPhoto[data-group="players"] img {
+  object-position: 45% 50%;
+}
+
+/* From the parents to the player. */
+.groupPhoto[data-group="parents"] img {
+  object-position: 0 30%;
 }
 
 @media (min-width: 60rem) {
