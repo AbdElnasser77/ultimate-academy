@@ -321,7 +321,7 @@ const ar = {
     rights: "جميع الحقوق محفوظة.",
     disclaimer:
       "أكاديمية ام سفن غير تابعة لشركات Electronic Arts أو Sony أو Microsoft، ولا ترعاها هذه الشركات ولا تؤيدها. EA SPORTS FC وPlayStation وXbox علامات تجارية مملوكة لأصحابها.",
-    photos: "الصورة الرئيسية وصور قسم «لمن الأكاديمية؟» مولّدة بالحاسوب أو معدّلة به، وباقي الصور والمقطع القصير من مكتبات صور مجانية على الإنترنت. وجميعها لا تُظهر الأكاديمية أو مدرّبيها أو لاعبيها.",
+    photos: "الصورة الرئيسية وصورة قسم «من نحن» وصور قسم «لمن الأكاديمية؟» مولّدة بالحاسوب أو معدّلة به، وباقي الصور والمقطع القصير من مكتبات صور مجانية على الإنترنت. وجميعها لا تُظهر الأكاديمية أو مدرّبيها أو لاعبيها.",
   },
 
   notFound: {
@@ -642,7 +642,7 @@ const en: Words = {
     rights: "All rights reserved.",
     disclaimer:
       "M7 Academy is not affiliated with, sponsored by or endorsed by Electronic Arts, Sony or Microsoft. EA SPORTS FC, PlayStation and Xbox are trademarks of their owners.",
-    photos: "The main picture and those under “Who is the academy for?” were made or altered by computer. The other photos and the short clip are from free stock libraries. None of them shows the academy, its coaches or its players.",
+    photos: "The main picture, the one under “About us” and those under “Who is the academy for?” were made or altered by computer. The other photos and the short clip are from free stock libraries. None of them shows the academy, its coaches or its players.",
   },
 
   notFound: {

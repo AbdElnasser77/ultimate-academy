@@ -112,7 +112,7 @@ export function Landing({ words }: { words: Words }) {
             </div>
           </div>
           <div className={`${styles.photo} ${styles.aboutPhoto}`}>
-            <Image src="/photos/coach-red.webp" alt={about.photoAlt} fill sizes="(min-width: 60rem) 45vw, 100vw" />
+            <Image src="/third/about.webp" alt={about.photoAlt} fill sizes="(min-width: 60rem) 45vw, 100vw" />
           </div>
         </section>
 

@@ -61,7 +61,9 @@ Railway builds the `design-2` branch from GitHub, in the project `m7-academy`, a
 
 `public/photos/arena.webp`, the first picture of the banner and the background of the link previews, is the picture the owner supplied (`m7hero.jpg`), unchanged. It looks computer-made, and the footer says so. Check that you may use it, or replace it with a photo of your own player, before launch.
 
-The four pictures in `public/third`, under "Who is the academy for?", are the owner's too, in their own colours. They look made or altered by computer, and the footer says so:
+`public/third/about.webp`, in "About us", is the owner's too, unchanged. It is https://www.pexels.com/photo/9072245/ by Yan Krukau with the faces and colours altered, and the footer says so. The two people are not from the academy, so don't present them as its coach or player.
+
+The four other pictures in `public/third`, under "Who is the academy for?", are the owner's too, in their own colours. They look made or altered by computer, and the footer says so:
 
 - `players.webp` is whole, `parents.webp` is cropped so the parents are larger. Before launch, check the three stripes on the player's shirt and the footballer on the wall behind him: both resemble a real brand or person.
 - `education.webp` (universities and schools) is cropped to the players and the people behind them. It looks like a real photo of a tournament that was altered. Ask where it comes from and whether you may use it: it also shows a monitor maker's name and a sports brand's mark.
@@ -73,7 +75,6 @@ From Pexels, under the [Pexels License](https://www.pexels.com/license/): free f
 
 | File | Photographer | Original |
 | --- | --- | --- |
-| `coach-red.webp` | Yan Krukau | https://www.pexels.com/photo/9072245/ |
 | `football-red.webp` | Alena Darmel | https://www.pexels.com/photo/7862378/ |
 | `partners-red.webp` | Yan Krukau | https://www.pexels.com/photo/9072212/ |
 
