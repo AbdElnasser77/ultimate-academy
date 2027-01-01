@@ -10,18 +10,15 @@
   --line: rgb(255 255 255 / 0.18);
 
   --gutter: clamp(1.25rem, 4.6vw, 5rem);
-  --section: clamp(4rem, 7.5vw, 7rem);
+  --section: clamp(3.25rem, 7.5vw, 7rem);
 
-  /* The two rows of the header. The second one stays at the top of the screen. */
-  --top: 4.25rem;
-  --sections: 3.25rem;
+  /* The height of the row that stays at the top of the screen. */
+  --header: 4rem;
 }
 
-/* Here they are one row, and all of it stays. */
 @media (min-width: 80rem) {
   :root {
-    --top: 0rem;
-    --sections: 4.75rem;
+    --header: 4.75rem;
   }
 }
 
@@ -124,7 +121,7 @@ main:focus {
 
 /* What gets the keyboard focus never ends up behind the header. */
 main :is(a, button, input, select, textarea, summary) {
-  scroll-margin-block-start: calc(var(--sections) + 1rem);
+  scroll-margin-block-start: calc(var(--header) + 1rem);
 }
 
 .wrap {

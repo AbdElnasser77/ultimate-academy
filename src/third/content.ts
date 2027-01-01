@@ -1,4 +1,4 @@
-export type Locale = "ar" | "en";
+type Locale = "ar" | "en";
 
 /**
  * All the words of the site, following the academy's website brief of December 2026.
@@ -26,6 +26,8 @@ const ar = {
   nav: {
     label: "أقسام الصفحة",
     join: "قائمة الانتظار",
+    open: "افتح القائمة",
+    close: "أغلق القائمة",
     items: [
       { id: "home", label: "الرئيسية" },
       { id: "about", label: "من نحن" },
@@ -54,7 +56,6 @@ const ar = {
     photos: [
       "لاعب من الخلف يرتدي سماعة وقميصاً أسود، ويلعب لعبة كرة قدم على الشاشة في قاعة بطولات فيها علم الإمارات.",
       "يدان تلعبان بيد تحكم بيضاء أمام خلفية حمراء.",
-      "فريق بقمصان سوداء يشجّع لاعبه وهو يلعب، ثم يحتفلون بالفوز معاً.",
     ],
     controls: "مشاهد البانر",
     slide: "المشهد",
@@ -62,7 +63,6 @@ const ar = {
     play: "تشغيل الحركة",
     /** In the order of the icons in Landing.tsx: target, chart, trophy. */
     pillars: ["تدريب فردي", "تحليل الأداء", "إعداد تنافسي"],
-    partner: "مساحة لشريك رسمي",
   },
 
   about: {
@@ -72,7 +72,6 @@ const ar = {
       { title: "التدريب", body: "يعرف اللاعب أين يخطئ ولماذا، ويتمرّن مع مدرّبه على تصحيح ذلك." },
       { title: "المنافسة", body: "يختبر ما تعلّمه في مباريات فيها ضغط حقيقي، ويستعد للبطولات." },
     ],
-    pending: "قصة التأسيس والتعريف بالفريق: بانتظار النص من الأكاديمية.",
     photoAlt: "شخص واقف بجانب لاعب يرتدي سماعة، وكلاهما ينظر إلى الشاشة.",
   },
 
@@ -175,7 +174,6 @@ const ar = {
   partners: {
     title: "الشراكات",
     lead: "نرحّب بالتعاون مع الجهات التعليمية والأندية في اكتشاف المواهب وتدريبها. أخبرنا عن جهتك ونتواصل معك.",
-    pending: "تفاصيل برامج التعاون مع الجامعات والمدارس والأندية: بانتظار اعتمادها من الأكاديمية.",
     formTitle: "اطلب تعاوناً",
     organisation: "اسم الجهة",
     type: "نوع الجهة",
@@ -318,7 +316,7 @@ const ar = {
     rights: "جميع الحقوق محفوظة.",
     disclaimer:
       "أكاديمية ام سفن غير تابعة لشركات Electronic Arts أو Sony أو Microsoft، ولا ترعاها هذه الشركات ولا تؤيدها. EA SPORTS FC وPlayStation وXbox علامات تجارية مملوكة لأصحابها.",
-    photos: "الصورة الرئيسية وصور قسم «لمن الأكاديمية؟» مولّدة بالحاسوب أو معدّلة به، وباقي الصور والمقاطع من مكتبات صور مجانية على الإنترنت. وجميع هذه الصور والمقاطع لا تُظهر الأكاديمية أو مدرّبيها أو لاعبيها.",
+    photos: "الصورة الرئيسية وصور قسم «لمن الأكاديمية؟» مولّدة بالحاسوب أو معدّلة به، وباقي الصور والمقطع القصير من مكتبات صور مجانية على الإنترنت. وجميعها لا تُظهر الأكاديمية أو مدرّبيها أو لاعبيها.",
   },
 
   notFound: {
@@ -350,6 +348,8 @@ const en: Words = {
   nav: {
     label: "Sections of this page",
     join: "Waiting list",
+    open: "Open the menu",
+    close: "Close the menu",
     items: [
       { id: "home", label: "Home" },
       { id: "about", label: "About us" },
@@ -376,14 +376,12 @@ const en: Words = {
     photos: [
       "A player seen from behind in a headset and black shirt, playing a football video game in an esports arena with the UAE flag.",
       "Two hands playing with a white controller in front of a red background.",
-      "A team in black shirts cheers its player on, then they celebrate the win together.",
     ],
     controls: "Banner slides",
     slide: "Slide",
     pause: "Stop the movement",
     play: "Start the movement",
     pillars: ["One-to-one coaching", "Performance analysis", "Competition prep"],
-    partner: "Space for an official partner",
   },
 
   about: {
@@ -393,7 +391,6 @@ const en: Words = {
       { title: "Training", body: "Players learn where they go wrong and why, then work with their coach to fix it." },
       { title: "Competition", body: "They test what they've learned in matches with real pressure, and prepare for tournaments." },
     ],
-    pending: "How the academy started, and who is behind it: waiting for the academy's text.",
     photoAlt: "Someone standing beside a player in a headset, both looking at the screen.",
   },
 
@@ -496,7 +493,6 @@ const en: Words = {
   partners: {
     title: "Partnerships",
     lead: "We'd like to work with schools, universities and clubs to find and train talent. Tell us about your organisation and we'll get in touch.",
-    pending: "Details of the programs for universities, schools and clubs: waiting for the academy's approval.",
     formTitle: "Request a partnership",
     organisation: "Organisation",
     type: "Type of organisation",
@@ -636,7 +632,7 @@ const en: Words = {
     rights: "All rights reserved.",
     disclaimer:
       "M7 Academy is not affiliated with, sponsored by or endorsed by Electronic Arts, Sony or Microsoft. EA SPORTS FC, PlayStation and Xbox are trademarks of their owners.",
-    photos: "The main picture and those under “Who is the academy for?” were made or altered by computer. The other photos and the short clips are from free stock libraries. None of these pictures or clips shows the academy, its coaches or its players.",
+    photos: "The main picture and those under “Who is the academy for?” were made or altered by computer. The other photos and the short clip are from free stock libraries. None of them shows the academy, its coaches or its players.",
   },
 
   notFound: {

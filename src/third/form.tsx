@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import styles from "./Form.module.css";
 import type { Words } from "./content";
-import { settings } from "./settings";
 
 type Values = Record<string, string>;
 
@@ -170,7 +169,6 @@ export function Send({ label, state, words }: { label: string; state: "ready" | 
       <p role="status" className={styles.error}>
         {state === "failed" && words.failed}
       </p>
-      {settings.preview && <p className={styles.preview}>{words.preview}</p>}
     </>
   );
 }

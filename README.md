@@ -32,7 +32,7 @@ Railway builds the `design-2` branch from GitHub, in the project `m7-academy`, a
 | WhatsApp number, web address, M7 Store link | `src/config/site.ts` |
 | Where the forms leave the page | `src/third/send.ts` |
 | The home page | `src/third/Landing.tsx`, styles in `Landing.module.css` |
-| Header, footer and the frame of the smaller pages | `src/third/Header.tsx`, `Footer.tsx`, `Page.tsx`, styles in `Shell.module.css` |
+| Header, footer and the frame of the smaller pages | `src/third/Header.tsx`, `SectionBar.tsx` (the sections on large screens), `Menu.tsx` (the menu on phones and tablets), `Footer.tsx`, `Page.tsx`, styles in `Shell.module.css` |
 | Colours, type, buttons | `src/third/globals.css` |
 | Photos and clips | `public/photos`, `public/third`, `public/video` |
 | Link preview images | `public/share` |
@@ -44,10 +44,12 @@ Railway builds the `design-2` branch from GitHub, in the project `m7-academy`, a
 - [ ] Connect `send.ts` to the academy's records and to the automatic confirmation. Then set `preview: false` in `settings.ts`, which removes the dashed places, the notes and `/book`, and lets search engines in. Until `send.ts` is connected, the forms then show an error instead of pretending to send.
 - [ ] **`whatsapp`** in `site.ts`: your number. Until it is set, WhatsApp opens without a recipient and messages do not reach you.
 - [ ] Fill in the coaches, news and packages. A coach's achievements must be proven, news must be confirmed.
+- [ ] Still to come from the academy, and no longer marked on the page: how it started and who is behind it (`about` in `content.ts`), the details of the programs for universities, schools and clubs (`partners`), and the official partner (`partner` in `settings.ts`).
 - [ ] Confirm the wording in `content.ts` that the brief did not supply: the points for each audience, what each program includes, and the age groups in the waiting list (is there a minimum age?).
+- [ ] Say where training takes place (address and map link, or online), at what hours, and whether the first assessment is free. Parents ask this first and the site does not say it yet. Add it to `faq.items` in `content.ts`, in both languages.
 - [ ] **The ministry and the federation**: the site does not mention the ministry. Name it, or show the UAE flag beside it, only once you have that in writing, with permission to use the name. `partner.approved` in `settings.ts` stays `false` until the federation's approval is there in writing. The language button and the banner picture show the UAE flag; the official guidelines do not allow the flag to be used for commercial purposes or advertising, so ask about that too.
 - [ ] Have the policies checked by a lawyer and approved. Then replace the `policies.draft` line in `content.ts` in both languages: it stays on the page when `preview` is off. Then add `/policies` to `src/app/sitemap.ts`.
-- [ ] **Children's data**: parents will send a child's age range and notes on WhatsApp. Ask a UAE lawyer what the Child Digital Safety law (Federal Decree-Law No. 26 of 2025, compliance period ends around 1 January 2027) and the data protection law require, including parental consent and a privacy page. Decide who can read the chats and how long you keep them.
+- [ ] **Children's data**: for a player under 18 the waiting list asks for the player's name, an age group, the guardian's name and contact, and the guardian's consent. Parents may also write about their child on WhatsApp. Ask a UAE lawyer what the Child Digital Safety law (Federal Decree-Law No. 26 of 2025, compliance period ends around 1 January 2027) and the data protection law require, including how parental consent is given and what the privacy policy at `/policies` must say. Decide where the requests are kept, who can read them and the chats, and how long you keep them.
 - [ ] **Your own domain**: add it to the service on Railway and redeploy. Link previews and search engines then use it by themselves. Elsewhere, set the environment variable `NEXT_PUBLIC_SITE_URL`.
 - [ ] **`storeUrl`** in `site.ts`: adds a link to M7 Store in the footer.
 - [ ] **Photos**: see below. Replace them with your own room, coaches and players when you can, with written consent from the parents of any child in a picture.
@@ -74,9 +76,8 @@ From Pexels, under the [Pexels License](https://www.pexels.com/license/): free f
 | `football-red.webp` | Alena Darmel | https://www.pexels.com/photo/7862378/ |
 | `partners-red.webp` | Yan Krukau | https://www.pexels.com/photo/9072212/ |
 
-The two banner clips in `public/video` are from Pexels too, under the same license. Shortened, recoloured, without sound, with a game and a sign on the wall darkened. `hero-play.webp` and `hero-win.webp` in `public/photos` are their first pictures: they show until the clip plays, and to visitors who asked their device for less movement. Replace a clip and its picture together, in `src/third/Banner.tsx`.
+The banner clip in `public/video` is from Pexels too, under the same license. Shortened, recoloured, without sound. `hero-play.webp` in `public/photos` is its first picture: it shows until the clip plays, and to visitors who asked their device for less movement. Replace a clip and its picture together, in `src/third/Banner.tsx`.
 
 | File | Filmed by | Original |
 | --- | --- | --- |
 | `hero-play.mp4` | Yan Krukau | https://www.pexels.com/video/9071013/ |
-| `hero-win.mp4` | RDNE Stock project | https://www.pexels.com/video/7915056/ and https://www.pexels.com/video/7914851/ |

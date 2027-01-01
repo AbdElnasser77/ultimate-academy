@@ -27,10 +27,13 @@ export function siteMetadata({ locale, meta, brand }: Words): Metadata {
 }
 
 /** What belongs to one page: its address in both languages and, on the smaller pages, its own title. */
-export function pageMetadata({ base, home, brand }: Words, path = "", title = ""): Metadata {
+export function pageMetadata(words: Words, path = "", title = ""): Metadata {
+  const { base, home, brand } = words;
   const ar = path || all.ar.home;
+  const full = `${title} | ${brand}`;
   return {
-    ...(title && { title: `${title} | ${brand}` }),
+    // A page's openGraph replaces the layout's completely, so the rest is repeated here.
+    ...(title && { title: full, openGraph: { ...siteMetadata(words).openGraph, title: full } }),
     alternates: { canonical: path ? base + path : home, languages: { ar, en: all.en.base + path, "x-default": ar } },
   };
 }

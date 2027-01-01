@@ -1,11 +1,15 @@
 /* Hero: the picture fills it. Its left half is dark and empty, so the words stand there in both languages.
    On phones only its right half shows, above the words. */
 .hero {
+  /* Where the words begin on phones. Also follows the height of the screen, so the buttons are in view
+     on small phones and between the browser's own bars. */
+  --words: max(12rem, min(18.5rem, 76vw, 38svh));
+
   position: relative;
   isolation: isolate;
   overflow: clip;
-  /* Goes up behind the two rows above it. */
-  margin-block-start: calc(-1 * (var(--top) + var(--sections)));
+  /* Goes up behind the header. */
+  margin-block-start: calc(-1 * var(--header));
   scroll-margin-block-start: 10rem;
   background: var(--black);
 }
@@ -13,9 +17,8 @@
 .photos {
   position: absolute;
   z-index: -1;
-  /* Starts at the second row, so neither row covers the player's head. */
-  inset: calc(var(--top) - 1rem) 0 auto;
-  height: min(25rem, 104vw);
+  inset: 0 0 auto;
+  height: calc(var(--words) + 6.25rem);
   mask-image: linear-gradient(transparent, #000 4rem 52%, rgb(0 0 0 / 0.3) 78%, transparent 97%);
 }
 
@@ -36,11 +39,6 @@
 
 .photos > :not(:first-child) :is(img, video) {
   object-position: 50% 0;
-}
-
-/* Has faces near its upper edge, so it starts lower, just behind the header's second row. */
-.photos > :nth-child(3) {
-  top: 2.25rem;
 }
 
 .photos video {
@@ -74,30 +72,38 @@
 
 .heroText {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  padding-block: min(22rem, 91vw) 2rem;
+  padding-block: var(--words) 2rem;
 }
 
+/* On one line, also on the smallest phones. */
 .kicker {
-  font-size: 0.9375rem;
+  font-size: min(0.9375rem, 4.3vw);
   font-weight: 600;
 }
 
 :root[lang="en"] .kicker {
-  font-size: 0.8125rem;
-  letter-spacing: 0.16em;
+  font-size: clamp(0.75rem, 3.5vw, 0.8125rem);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  :root[lang="en"] .kicker {
+    letter-spacing: 0.16em;
+  }
 }
 
 .hero h1 {
   margin-block: 0.25rem 0.5rem;
-  font-size: clamp(1.5rem, 8.5vw, 3.5rem);
+  font-size: min(8.5vw, 3.5rem);
   line-height: 1.3;
 }
 
 :root[lang="en"] .hero h1 {
   margin-block: 0.75rem;
-  font-size: clamp(1.375rem, 7.6vw, 3.25rem);
+  font-size: min(7.6vw, 3.25rem);
   line-height: 1.12;
 }
 
@@ -111,15 +117,23 @@
 }
 
 .motto {
-  font-size: clamp(1.125rem, 0.95rem + 0.9vw, 1.75rem);
+  font-size: min(4.8vw, 0.95rem + 0.9vw, 1.75rem);
   font-weight: 600;
   line-height: 1.5;
 }
 
 .lead {
   max-width: 36rem;
-  margin-block: 0.75rem 1.5rem;
+  margin-block: 0.5rem 1.25rem;
+  font-size: 1rem;
   color: var(--soft);
+}
+
+@media (min-width: 40rem) {
+  .lead {
+    margin-block: 0.75rem 1.5rem;
+    font-size: inherit;
+  }
 }
 
 .actions {
@@ -135,23 +149,9 @@
   }
 
   .actions :global(.button) {
-    gap: 0.5rem;
-    padding-inline: 0.8125rem;
-    font-size: 0.9375rem;
-  }
-}
-
-.joinLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 600;
-}
-
-/* From here the header has this button. */
-@media (min-width: 40rem) {
-  .joinLink {
-    display: none;
+    gap: min(0.5rem, 1.5vw);
+    padding-inline: min(0.8125rem, 2.75vw);
+    font-size: min(0.9375rem, 3.75vw);
   }
 }
 
@@ -184,15 +184,10 @@
   color: #d9d6da;
 }
 
-.foot .pending {
-  max-width: none;
-  background: rgb(11 10 11 / 0.55);
-}
-
 /* On phones they lie on the photo, across from the words. */
 .controls {
   position: absolute;
-  inset-block-start: min(18.75rem, 77vw);
+  inset-block-start: calc(var(--words) - 3.25rem);
   inset-inline-end: calc(var(--gutter) - 0.875rem);
   display: flex;
   gap: 0.25rem;
@@ -260,7 +255,7 @@
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .pillars li {
@@ -269,8 +264,8 @@
   justify-items: center;
   align-content: start;
   gap: 0.375rem;
-  padding-inline: 0.5rem;
-  font-size: 0.9375rem;
+  padding-inline: min(0.5rem, 1.5vw);
+  font-size: min(0.9375rem, 4.1vw);
   line-height: 1.4;
   text-align: center;
 }
@@ -340,7 +335,7 @@
   .heroText {
     grid-template-rows: 1fr auto;
     align-items: center;
-    padding-block: calc(var(--top) + var(--sections) + 1.5rem) 2rem;
+    padding-block: calc(var(--header) + 1.5rem) 2rem;
   }
 
   /* Holds the words on the left, also in Arabic. */
@@ -439,16 +434,10 @@
   }
 }
 
+/* Keeps "One-to-one" in one piece on a tablet. */
 @media (60rem <= width < 80rem) {
-  .photos > :nth-child(3) {
-    top: calc(var(--top) + var(--sections) - 2rem);
-  }
-}
-
-/* The header is see-through from here. */
-@media (min-width: 80rem) {
-  .photos > :nth-child(3) {
-    top: 0;
+  .pillars p {
+    min-width: 5.75rem;
   }
 }
 
@@ -470,13 +459,13 @@
   }
 
   .photos > :not(:first-child) {
-    inset: calc(var(--top) + var(--sections) - 2rem) 0 auto;
+    inset: 0 0 auto;
     height: 21rem;
     mask-image: linear-gradient(#000 70%, transparent);
   }
 
   .heroText {
-    padding-block: calc(var(--top) + var(--sections) + 0.75rem) 1.5rem;
+    padding-block: calc(var(--header) + 0.5rem) 1.5rem;
   }
 
   .heroText > div:first-child {
@@ -486,6 +475,8 @@
 
   /* On the photo, so on the right in both languages. */
   .controls {
+    /* Below the bright part of the clip. */
+    inset-block-start: 16rem;
     inset-inline: auto;
     right: calc(var(--gutter) - 0.875rem);
   }
@@ -503,7 +494,7 @@
 .vision,
 .partners {
   padding-block: var(--section);
-  scroll-margin-block-start: calc(var(--sections) - 1.5rem);
+  scroll-margin-block-start: calc(var(--header) - 1rem);
 }
 
 .band {
@@ -560,7 +551,6 @@
 .parts {
   display: grid;
   gap: 1.5rem;
-  margin-block-end: 2rem;
 }
 
 .parts p,
@@ -666,25 +656,25 @@
 }
 
 /* Who it is for */
+/* Two by two on phones, so all four are in view. */
 .tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   gap: 0.5rem;
-  margin-inline: calc(-1 * var(--gutter));
-  padding: 0.25rem var(--gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 40rem) {
   .tabs {
-    scroll-behavior: smooth;
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: 0.25rem;
   }
 }
 
 .tabs button {
-  flex: none;
   min-height: 2.75rem;
-  padding: 0.25rem 1.125rem;
+  padding: 0.25rem min(1.125rem, 3.5vw);
+  font-size: min(1.0625rem, 4.4vw);
   border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 2rem;
   font-weight: 600;
@@ -704,12 +694,11 @@
 }
 
 .panels {
-  display: grid;
-  margin-block-start: 2rem;
+  position: relative;
+  margin-block-start: 1.5rem;
 }
 
 .panel {
-  grid-area: 1 / 1;
   display: grid;
   align-content: start;
   gap: 1.5rem;
@@ -717,6 +706,9 @@
 }
 
 .panel[data-current="false"] {
+  /* Out of the way, but its photo is loaded before it is asked for. */
+  position: absolute;
+  inset: 0 0 auto;
   visibility: hidden;
   opacity: 0;
   transition: none;
@@ -755,6 +747,18 @@
 }
 
 @media (min-width: 60rem) {
+  /* All in one place, so the page below doesn't move when the choice changes. */
+  .panels {
+    display: grid;
+    margin-block-start: 2rem;
+  }
+
+  .panel,
+  .panel[data-current="false"] {
+    grid-area: 1 / 1;
+    position: static;
+  }
+
   .panel {
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -846,7 +850,8 @@
 
 .programPhoto {
   width: 100%;
-  margin-block-end: 1.5rem;
+  height: 12rem;
+  margin-block-end: 1.25rem;
 }
 
 .programs h3 {
@@ -876,6 +881,13 @@
   font-weight: 600;
 }
 
+/* Each row stays on one line. */
+@media (width < 40rem) {
+  .programs dl {
+    font-size: min(0.9375rem, 4vw);
+  }
+}
+
 .programs dd {
   color: var(--soft);
   text-align: end;
@@ -900,18 +912,19 @@
     --lean: 4rem;
 
     height: 18rem;
+    margin-block-end: 1.5rem;
   }
 }
 
 /* Coaches */
 .coaches {
   display: grid;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .coaches li {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: min(5.5rem, 24vw) 1fr;
   align-items: center;
   gap: 1.25rem;
 }
@@ -956,6 +969,7 @@
 @media (min-width: 60rem) {
   .coaches {
     grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
   }
 
   .coaches li {
@@ -979,11 +993,8 @@
 }
 
 .partnersPhoto {
-  margin-block: 1.75rem 1.25rem;
-}
-
-.partners .pending {
-  color: var(--white);
+  height: 12rem;
+  margin-block-start: 1.75rem;
 }
 
 .partners form {

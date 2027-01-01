@@ -13,7 +13,6 @@ import type { Words } from "./content";
 const slides = [
   { photo: "/photos/arena.webp", clip: "" },
   { photo: "/photos/hero-play.webp", clip: "/video/hero-play.mp4" },
-  { photo: "/photos/hero-win.webp", clip: "/video/hero-win.mp4" },
 ];
 const seconds = 8;
 

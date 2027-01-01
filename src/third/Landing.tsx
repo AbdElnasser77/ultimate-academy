@@ -65,13 +65,11 @@ export function Landing({ words }: { words: Words }) {
                   </li>
                 ))}
               </ol>
-              {partner.approved ? (
+              {partner.approved && (
                 <p className={styles.partner}>
                   {partner.logo && <Image src={partner.logo} alt="" width={160} height={80} unoptimized />}
                   {partner.text[locale]}
                 </p>
-              ) : (
-                preview && <p className={`${styles.partner} ${styles.pending}`}>{hero.partner}</p>
               )}
             </>
           }
@@ -96,10 +94,6 @@ export function Landing({ words }: { words: Words }) {
               {(settings.video || preview) && (
                 <VideoButton video={settings.video} label={hero.video} empty={hero.videoEmpty} close={hero.close} />
               )}
-              {/* On larger screens this button is in the header. */}
-              <Link href={`${base}/join`} className={styles.joinLink}>
-                {join}
-              </Link>
             </div>
           </div>
         </Banner>
@@ -116,7 +110,6 @@ export function Landing({ words }: { words: Words }) {
                 </div>
               ))}
             </div>
-            {preview && <p className={styles.pending}>{about.pending}</p>}
           </div>
           <div className={`${styles.photo} ${styles.aboutPhoto}`}>
             <Image src="/photos/coach-red.webp" alt={about.photoAlt} fill sizes="(min-width: 60rem) 45vw, 100vw" />
@@ -273,7 +266,6 @@ export function Landing({ words }: { words: Words }) {
               <div className={`${styles.photo} ${styles.partnersPhoto}`}>
                 <Image src="/photos/partners-red.webp" alt="" fill sizes="(min-width: 60rem) 40vw, 100vw" />
               </div>
-              {preview && <p className={styles.pending}>{partners.pending}</p>}
             </div>
             <Fresh>
               <Cooperation partners={partners} form={words.form} />

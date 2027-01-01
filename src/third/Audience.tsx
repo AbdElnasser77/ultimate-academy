@@ -6,22 +6,10 @@ import type { KeyboardEvent } from "react";
 import styles from "./Landing.module.css";
 import type { Words } from "./content";
 
-const middle = (element: Element) => {
-  const { left, width } = element.getBoundingClientRect();
-  return left + width / 2;
-};
-
 /** The visitor chooses who they are and sees what fits them, without leaving the page. */
 export function Audience({ groups, label }: { groups: Words["audience"]["groups"]; label: string }) {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<HTMLDivElement>(null);
-
-  /** On phones the row of choices is wider than the screen: the chosen one moves to its middle. The page stays still. */
-  const choose = (index: number) => {
-    setCurrent(index);
-    const row = tabs.current;
-    if (row) row.scrollBy({ left: middle(row.querySelectorAll("button")[index]) - middle(row) });
-  };
 
   const onKey = (event: KeyboardEvent) => {
     // Alt and an arrow is the browser's own Back.
@@ -33,7 +21,7 @@ export function Audience({ groups, label }: { groups: Words["audience"]["groups"
     if (next === undefined) return;
     event.preventDefault();
     tabs.current?.querySelectorAll("button")[next].focus();
-    choose(next);
+    setCurrent(next);
   };
 
   return (
@@ -48,13 +36,12 @@ export function Audience({ groups, label }: { groups: Words["audience"]["groups"
             aria-controls={`panel-${group.id}`}
             aria-selected={index === current}
             tabIndex={index === current ? 0 : -1}
-            onClick={() => choose(index)}
+            onClick={() => setCurrent(index)}
           >
             {group.name}
           </button>
         ))}
       </div>
-      {/* All in one place, so the page below doesn't move when the choice changes. */}
       <div className={styles.panels}>
         {groups.map((group, index) => (
           <div
